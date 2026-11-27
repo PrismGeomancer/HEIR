@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HEIR</title>
+<script>
+/* GitHub Pages serves this for unknown paths. Send /repo/will?x=1 to /repo/#/will?x=1. Works at a domain root or under a repo subpath. */
+(function(){
+  var routes = ['will', 'vitals', 'how', 'estate', 'p'];
+  var parts = location.pathname.split('/').filter(Boolean);
+  var i = -1;
+  for(var k = 0; k < parts.length; k++){ if(routes.indexOf(parts[k]) >= 0){ i = k; break; } }
+  var base, rest = '';
+  if(i >= 0){ base = parts.slice(0, i); rest = parts.slice(i).join('/'); }
+  else { base = /\.github\.io$/.test(location.hostname) && parts.length ? [parts[0]] : []; }
+  var url = '/' + (base.length ? base.join('/') + '/' : '') + (rest ? '#/' + rest + location.search : '');
+  location.replace(url);
+})();
+</script>
+</head>
+<body style="background:#F3EBDD;color:#1B1613;font-family:Georgia,serif;padding:40px">
+<p>This page isn’t on file. <a href="./" style="color:#7A1F2B">Back to HEIR</a>.</p>
+</body>
+</html>

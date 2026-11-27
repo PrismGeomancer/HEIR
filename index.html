@@ -1,0 +1,2271 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F3EBDD">
+<title>HEIR: Every coin dies. Name who gets what's left.</title>
+<meta name="description" content="HEIR is a launchpad on Meteora where every coin names an heir at launch. When the coin dies, its fees and reserve go to the heir, and the holders claim there.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="HEIR: Every coin dies. Name who gets what's left.">
+<meta property="og:description" content="One rule per coin, written at launch. A dead coin's estate buys its heir. Holders claim.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" as="image" href="assets/seal-512.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Inter:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F3EBDD;--card:#FBF6EC;--ox:#7A1F2B;--ox-d:#5C1520;--ink:#1B1613;--line:#D9CDB8;--gold:#B08A3E;--soft:#574B42;--desk:#E9DFCC;
+  --disp:'Fraunces',Georgia,'Times New Roman',serif;--body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;--mono:'DM Mono',ui-monospace,Menlo,Consolas,monospace;
+  --inset:inset 0 0 0 4px var(--card),inset 0 0 28px rgba(27,22,19,.07);
+  --lift:0 1px 0 rgba(27,22,19,.08),0 14px 28px -18px rgba(27,22,19,.45);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--paper);color:var(--ink);font:400 16px/1.55 var(--body);-webkit-font-smoothing:antialiased;overflow:hidden;font-optical-sizing:auto}
+/* paper grain, 4% */
+body::after{content:"";position:fixed;inset:0;z-index:300;pointer-events:none;opacity:.04;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.6 -.3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ox);outline-offset:3px}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.mk{display:block;flex:none;background:url(assets/seal-128.png) center/contain no-repeat}
+[hidden]{display:none!important}
+em{font-style:italic}
+
+/* ============ HOME: the desk ============ */
+.room{position:fixed;inset:0;overflow:hidden;background:radial-gradient(130% 100% at 32% 42%,#F8F2E7 0%,var(--paper) 52%,#E6DBC6 100%)}
+.blotter{position:absolute;left:clamp(10px,2vw,32px);top:84px;bottom:64px;width:min(62vw,820px);background:var(--card);border:1px solid var(--line);box-shadow:var(--inset);z-index:0}
+.blotter i{position:absolute;width:64px;height:64px;background:var(--ox);opacity:.92}
+.blotter i:nth-child(1){left:-1px;top:-1px;clip-path:polygon(0 0,100% 0,0 100%)}
+.blotter i:nth-child(2){right:-1px;top:-1px;clip-path:polygon(0 0,100% 0,100% 100%)}
+.blotter i:nth-child(3){left:-1px;bottom:-1px;clip-path:polygon(0 0,100% 100%,0 100%)}
+.blotter i:nth-child(4){right:-1px;bottom:-1px;clip-path:polygon(100% 0,100% 100%,0 100%)}
+.tree{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;opacity:.7}
+.tree .ln{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0;opacity:.45}
+.tree .cn{stroke:var(--ink);stroke-width:1.5;transform-box:fill-box;transform-origin:center}
+body.live .tree .ln{stroke-dashoffset:1;animation:grow 28s cubic-bezier(.3,.1,.3,1) forwards;animation-delay:var(--d,0s)}
+body.live .tree .cn{opacity:0;transform:scale(.3);animation:coinIn .7s cubic-bezier(.2,1.6,.4,1) forwards;animation-delay:var(--d,0s)}
+@keyframes grow{to{stroke-dashoffset:0}}
+@keyframes coinIn{to{opacity:1;transform:none}}
+
+.room__brand{position:fixed;top:18px;left:clamp(14px,2.4vw,36px);display:flex;align-items:center;gap:10px;z-index:6;font:700 24px var(--disp);letter-spacing:.08em}
+.room__brand .mk{width:46px;height:46px}
+.sound{position:fixed;top:22px;right:22px;z-index:6;font:500 13px var(--mono);letter-spacing:.06em;padding:8px 14px;border:1px solid var(--ink);background:var(--card);border-radius:3px}
+.counter{position:fixed;left:clamp(14px,2.4vw,36px);bottom:18px;z-index:6;font:500 13px var(--mono);letter-spacing:.04em;padding:7px 14px;border:1px solid var(--ink);background:var(--card);border-radius:3px}
+.counter b{font:700 15px var(--disp);color:var(--ox);margin-left:6px}
+.hint{position:fixed;right:clamp(14px,3vw,40px);bottom:22px;z-index:6;font:400 14px var(--body);color:var(--soft)}
+
+.room__doc{position:absolute;z-index:4;right:clamp(16px,4vw,64px);top:50%;width:min(460px,34vw);padding:38px 34px 30px;background:var(--card);border:1px solid var(--ink);box-shadow:var(--inset),var(--lift);transform:translateY(-50%) rotate(1.2deg)}
+.room__doc h2{font:700 clamp(34px,3.6vw,52px)/1.02 var(--disp);letter-spacing:-.02em}
+.room__doc h2 span,.room__doc h2 em{display:block}
+.room__doc h2 em{font-weight:600;color:var(--ox);margin-top:4px}
+.room__doc p{margin-top:18px}
+.room__doc .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.room__seal{position:absolute;right:-26px;top:-30px;width:92px;height:92px;transform:rotate(12deg);filter:drop-shadow(0 4px 3px rgba(27,22,19,.25));pointer-events:none}
+
+.objs{position:absolute;z-index:3;left:clamp(14px,2.6vw,40px);top:100px;bottom:84px;width:min(60vw,790px);display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:1fr 1fr;list-style:none;padding:8px 10px}
+.o{display:flex;justify-content:center;min-width:0}
+.o--will{grid-column:1/3;grid-row:1;align-items:center;--r:-5deg;--rh:2deg}
+.o--vitals{grid-column:3/5;grid-row:1;align-items:flex-end;--r:3deg;--rh:-2deg}
+.o--x{grid-column:5/7;grid-row:1;align-items:flex-start;padding-top:4%;--r:-7deg;--rh:3deg}
+.o--how{grid-column:1/4;grid-row:2;align-items:center;--r:5deg;--rh:-3deg}
+.o--estate{grid-column:4/7;grid-row:2;align-items:center;--r:-2deg;--rh:2deg}
+.nox .o--will{grid-column:1/4}
+.nox .o--vitals{grid-column:4/7;align-items:center}
+.obj{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;transform:rotate(var(--r));transition:transform .35s cubic-bezier(.2,.9,.25,1.15)}
+.obj::before{content:"";position:absolute;left:10%;right:10%;top:14%;bottom:26px;background:rgba(27,22,19,.24);filter:blur(12px);transform:translateY(8px);opacity:.75;z-index:-1;transition:transform .35s,opacity .35s}
+.obj svg{display:block;width:var(--w);height:auto;overflow:visible}
+.o--will svg{--w:min(12vw,170px,22vh)}
+.o--vitals svg{--w:min(16vw,230px,30vh)}
+.o--x svg{--w:min(14vw,200px,30vh)}
+.o--how svg{--w:min(15vw,220px,28vh)}
+.o--estate svg{--w:min(17vw,250px,30vh)}
+.obj__l{display:inline-flex;align-items:center;gap:8px;font:600 16px var(--disp);background:var(--card);border:1px solid var(--ink);padding:3px 12px;border-radius:2px;white-space:nowrap}
+.obj__l kbd{font:500 11px var(--mono);color:var(--soft)}
+.obj:hover,.obj:focus-visible,.obj.sel{transform:translateY(-12px) rotate(calc(var(--r) + var(--rh)))}
+.obj:hover::before,.obj:focus-visible::before,.obj.sel::before{transform:translateY(22px) scale(.94);opacity:.5}
+.obj:focus-visible{outline:none}
+.obj:focus-visible .obj__l{outline:2px solid var(--ox);outline-offset:3px}
+.obj.go{transform:translateY(-26px) rotate(0deg) scale(1.04)}
+svg .t-mono{font-family:var(--mono);font-weight:500}
+svg .t-disp{font-family:var(--disp);font-weight:700}
+.ekg{stroke-dasharray:.34 .66;animation:ekg 2.4s linear infinite}
+@keyframes ekg{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+
+@media (max-width:900px){
+  .room{overflow-y:auto;padding:84px 0 calc(118px + env(safe-area-inset-bottom))}
+  .blotter{left:8px;right:8px;width:auto;top:76px;bottom:110px}
+  .blotter i{width:40px;height:40px}
+  .tree{position:fixed;opacity:.45}
+  .room__doc{position:relative;top:auto;right:auto;transform:rotate(.6deg);width:auto;max-width:560px;margin:12px auto 0;padding:30px 22px 24px;left:0;margin-inline:16px}
+  .room__seal{width:70px;height:70px;right:-8px;top:-26px}
+  .objs{position:fixed;left:0;right:0;bottom:0;top:auto;width:auto;display:flex;justify-content:space-around;align-items:flex-end;gap:2px;padding:10px 4px calc(10px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--ink);z-index:7}
+  .o{flex:1 1 0;align-items:flex-end!important;padding:0!important}
+  .obj{transform:none;gap:5px;width:100%}
+  .obj::before{display:none}
+  .obj svg{width:auto;max-width:100%;height:42px}
+  .obj__l{font-size:12px;padding:1px 6px}
+  .obj__l kbd{display:none}
+  .obj:hover,.obj:focus-visible,.obj.sel{transform:translateY(-4px)}
+  .hint,.sound{display:none}
+  .counter{top:22px;bottom:auto;left:auto;right:12px;font-size:11px;padding:6px 10px}
+  .counter b{font-size:13px}
+  .room__brand{left:14px;font-size:21px}
+  .room__brand .mk{width:40px;height:40px}
+}
+@media (max-width:900px) and (min-width:560px){.room__doc{margin-inline:auto}}
+
+/* ============ CHROME + PAGES ============ */
+.chrome{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 24px;background:var(--paper);border-bottom:1px solid var(--ink);opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+.chrome.on{opacity:1;visibility:visible}
+.brand{display:flex;align-items:center;gap:10px;font:700 22px var(--disp);letter-spacing:.08em}
+.brand .mk{width:38px;height:38px}
+.nav{display:flex;gap:4px}
+.nav a{padding:8px 12px;font:500 15px var(--body);color:var(--soft);border-bottom:2px solid transparent}
+.nav a:hover{color:var(--ink)}
+.nav a.on{color:var(--ink);border-bottom-color:var(--ox)}
+.wallet{font:500 13px var(--mono);padding:9px 14px;border:1px solid var(--ink);background:var(--card);border-radius:3px;box-shadow:0 2px 0 var(--ink)}
+.wallet.on{background:var(--ink);color:var(--card)}
+.page{position:fixed;inset:0;z-index:10;background:var(--paper);overflow-y:auto;overflow-x:hidden;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .35s ease,transform .35s ease,visibility .35s}
+.page.on{opacity:1;visibility:visible;transform:none}
+.main{max-width:1080px;margin:0 auto;padding:104px 24px 40px}
+.label{display:inline-block;font:500 12px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ox)}
+.h{font:700 clamp(38px,6vw,70px)/1.02 var(--disp);letter-spacing:-.02em;margin:10px 0 20px}
+.h span{display:block}
+.h .d{font-style:italic;font-weight:600;color:var(--ox)}
+.lede,.ruled{max-width:640px;font:400 17px/28px var(--body);background-image:repeating-linear-gradient(to bottom,transparent 0 27px,var(--line) 27px 28px);padding-bottom:1px}
+.room__doc .ruled{font-size:16px}
+hr.torn{border:0;height:12px;margin:34px 0;background:var(--line);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='12' viewBox='0 0 60 12'%3E%3Cpath d='M0 6 L4 3 L9 7 L13 2 L18 6 L22 4 L27 8 L31 3 L36 6 L41 2 L45 7 L50 4 L55 8 L60 6 V12 H0Z'/%3E%3C/svg%3E") repeat-x left/60px 12px;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='12' viewBox='0 0 60 12'%3E%3Cpath d='M0 6 L4 3 L9 7 L13 2 L18 6 L22 4 L27 8 L31 3 L36 6 L41 2 L45 7 L50 4 L55 8 L60 6 V12 H0Z'/%3E%3C/svg%3E") repeat-x left/60px 12px}
+.card{background:var(--card);border:1px solid var(--ink);box-shadow:var(--inset);border-radius:2px}
+.mt{margin-top:28px}
+
+.flow{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0 0 22px}
+.flow li{display:flex;align-items:center;gap:8px;font:500 14px var(--body);padding:5px 12px 5px 5px;border:1px solid var(--line);background:var(--card);color:var(--soft);border-radius:2px}
+.flow li i{display:grid;place-items:center;width:22px;height:22px;border:1px solid currentColor;border-radius:50%;font:500 12px var(--mono);font-style:normal}
+.flow li.on{border-color:var(--ink);color:var(--ink)}
+.flow li.on i{background:var(--ox);border-color:var(--ox);color:var(--card)}
+.flow li.done{color:var(--ink)}
+.flow li.done i{background:var(--ink);border-color:var(--ink);color:var(--card)}
+
+.form{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.field{display:flex;flex-direction:column;gap:7px;min-width:0}
+.field__l{font:600 14px var(--body)}
+.input{width:100%;min-width:0;background:var(--card);border:1px solid var(--ink);border-radius:2px;font:400 14px var(--mono);padding:13px 14px;box-shadow:inset 0 2px 4px rgba(27,22,19,.06)}
+.input::placeholder{color:#7A6E63}
+.input:focus-visible{outline-offset:1px}
+.opts{display:grid;grid-template-columns:1fr auto;gap:18px;margin-top:20px;align-items:end}
+fieldset.seg{border:0;min-width:0}
+fieldset.seg legend{font:600 14px var(--body);margin-bottom:7px}
+.seg__row{display:flex;flex-wrap:wrap;border:1px solid var(--ink);border-radius:2px;background:var(--card)}
+.seg__row label{flex:1 1 auto;position:relative}
+.seg__row input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg__row span{display:block;text-align:center;padding:11px 12px;font:500 14px var(--body);border-right:1px solid var(--line);cursor:pointer}
+.seg__row label:last-child span{border-right:0}
+.seg__row input:checked+span{background:var(--ink);color:var(--card)}
+.seg__row input:focus-visible+span{outline:2px solid var(--ox);outline-offset:-4px}
+.chip{display:inline-flex;align-items:center;gap:8px;font:500 14px var(--mono);padding:11px 14px;border:1px dashed var(--ink);border-radius:2px;background:var(--paper);white-space:nowrap}
+.go{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:24px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border:1px solid var(--ink);border-radius:3px;font:600 16px var(--disp);background:var(--card);color:var(--ink);box-shadow:0 2px 0 var(--ink);transition:transform .08s,box-shadow .08s,background .2s;text-align:center}
+.btn:hover{background:#fff}
+.btn:active{transform:translateY(2px);box-shadow:0 0 0 var(--ink)}
+.btn--p{background:var(--ox);color:var(--card)}
+.btn--p:hover{background:var(--ox-d)}
+.btn--s{min-height:36px;padding:0 12px;font-size:14px}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:0 2px 0 var(--ink)}
+.msg{min-height:22px;margin-top:12px;font:400 14px var(--body);color:var(--soft)}
+.msg.err{color:var(--ox);font-weight:600}
+.msg.ok{color:var(--ink)}
+
+.ph{margin-top:26px;padding:26px;border:1px dashed var(--soft);background:transparent;color:var(--soft);border-radius:2px}
+.ph b{display:block;font:600 20px var(--disp);color:var(--ink);margin-bottom:4px}
+.res{display:none;margin-top:26px}
+.res.on{display:block}
+.coins{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:stretch}
+.coin{padding:18px;min-width:0}
+.coin__role{font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ox)}
+.coin__top{display:flex;align-items:center;gap:12px;margin:10px 0 12px}
+.coin__img{width:44px;height:44px;border-radius:50%;border:1px solid var(--ink);background:var(--paper) center/cover;display:grid;place-items:center;font:700 18px var(--disp);flex:none}
+.coin__name{font:600 19px/1.2 var(--disp);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.coin__tick{font:400 12px var(--mono);color:var(--soft);overflow-wrap:anywhere}
+.coin--none{display:flex;flex-direction:column;justify-content:center;gap:6px;color:var(--soft)}
+.coin--none b{font:600 19px var(--disp);color:var(--ink)}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-top:1px dotted var(--line);font-size:14px}
+.kv b{font:500 14px var(--mono);text-align:right;overflow-wrap:anywhere}
+.arrow{display:grid;place-items:center;font:600 28px var(--disp);color:var(--ox)}
+.terms{margin-top:18px;padding:6px 22px}
+.terms__r{display:grid;grid-template-columns:minmax(120px,220px) 1fr;gap:16px;padding:13px 0;border-bottom:1px dotted var(--line)}
+.terms__r:last-child{border-bottom:0}
+.terms__r span{font:500 14px var(--body);color:var(--soft)}
+.terms__r b{font:500 15px var(--body);overflow-wrap:anywhere}
+.terms__r b code,.mono{font-family:var(--mono);font-size:.92em}
+.gate{display:flex;gap:12px;align-items:flex-start;margin-top:16px;padding:14px 16px;border:1px solid var(--ink);background:var(--card);font:500 15px var(--body)}
+.gate::before{content:"✓";display:grid;place-items:center;flex:none;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--card);font-size:13px}
+.gate.bad{border-color:var(--ox);color:var(--ox)}
+.gate.bad::before{content:"!";background:var(--ox)}
+.act{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:20px}
+.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+.trust div{font:500 13px var(--body);padding:10px 12px;border:1px solid var(--line);background:var(--card)}
+.trust div::before{content:"✓ ";color:var(--ox);font-weight:700}
+
+.signed{margin-top:22px;padding:24px 24px 22px;position:relative}
+.signed h3{font:700 26px var(--disp)}
+.signed p{margin-top:8px;max-width:640px}
+.signed .fp{font:500 15px var(--mono);background:var(--paper);padding:2px 6px;border:1px solid var(--line);overflow-wrap:anywhere}
+.signed .stamp{position:absolute;right:20px;top:18px}
+.signed .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.signed details{margin-top:16px;font-size:13px}
+.signed details pre{margin-top:8px;white-space:pre-wrap;overflow-wrap:anywhere;font:400 12px/1.5 var(--mono);background:var(--paper);border:1px solid var(--line);padding:10px}
+.shared{margin-bottom:26px}
+
+.status-line{display:flex;gap:10px;align-items:flex-start;max-width:640px;margin-top:22px;padding:10px 14px;border-left:3px solid var(--ox);background:var(--card);font:500 13px/1.5 var(--mono);color:var(--ink)}
+
+.stamp{display:inline-flex;align-items:center;font:700 16px/1 var(--disp);letter-spacing:.18em;text-transform:uppercase;padding:9px 16px 8px;border:5px double currentColor;border-radius:3px;transform:rotate(-3deg);color:var(--ink);background:var(--card)}
+.stamp--fading{color:var(--ox)}
+.stamp--dead{color:var(--card);background:var(--ox-d);border-color:var(--card);box-shadow:0 0 0 2px var(--ox-d)}
+
+.wills{margin-top:40px}
+.wills h3,.sub-h{font:700 24px var(--disp)}
+.wills__bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.wills__list{display:grid;gap:10px}
+.wl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;padding:14px 16px}
+.wl__t{font:600 17px var(--disp)}
+.wl__m{font:400 12px var(--mono);color:var(--soft);overflow-wrap:anywhere}
+.wl__b{display:flex;flex-wrap:wrap;gap:8px}
+
+/* vitals */
+.vit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:start}
+.vit__form{display:flex;gap:10px;margin-top:24px}
+.vit__form .input{flex:1}
+.rules{list-style:none;margin-top:24px;display:grid;gap:8px}
+.rules li{display:flex;gap:10px;align-items:center;font:500 15px var(--body)}
+.rules li::before{content:"";width:8px;height:8px;background:var(--ox);transform:rotate(45deg);flex:none}
+.vcard{padding:24px;min-height:200px}
+.vcard__top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:16px}
+.vcard__why{margin:6px 0 14px;font:500 16px var(--body);max-width:520px}
+.vcard .kv{font-size:15px}
+.vcard .src{margin-top:12px;font:400 12px/1.5 var(--mono);color:var(--soft)}
+.reg{margin-top:36px}
+.reg__list{display:grid;gap:10px;margin-top:14px}
+.reg__i{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px}
+
+/* how */
+.steps{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px;counter-reset:s}
+.step{padding:24px 22px 22px;position:relative}
+.step__n{font:500 12px var(--mono);letter-spacing:.14em;color:var(--ox)}
+.step__t{font:700 26px var(--disp);margin:6px 0 8px}
+.fees{margin-top:34px;padding:22px 24px;max-width:560px}
+.fees h3{font:700 22px var(--disp);margin-bottom:8px}
+.fees div{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-top:1px dotted var(--line);font:500 15px var(--body)}
+.fees div b{font:500 15px var(--mono)}
+.small{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
+.small div{padding:20px;border:1px solid var(--line);background:var(--card);font-size:15px}
+.small b{display:block;font:700 19px var(--disp);margin-bottom:6px}
+.risk{display:flex;gap:14px;margin-top:26px;padding:18px 20px;border:2px solid var(--ox);background:var(--card);max-width:720px;font:500 15px var(--body)}
+.risk::before{content:"!";display:grid;place-items:center;flex:none;width:28px;height:28px;border:2px solid var(--ox);border-radius:50%;color:var(--ox);font:700 16px var(--disp)}
+
+/* estate */
+.seals{display:flex;flex-wrap:wrap;gap:18px;margin-top:22px}
+.seal-stat{width:148px;height:148px;border-radius:50%;border:5px double var(--ink);background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12px}
+.seal-stat b{font:700 34px/1 var(--disp);color:var(--ox)}
+.seal-stat span{margin-top:6px;font:500 12px/1.3 var(--body)}
+.tabs{display:inline-flex;border:1px solid var(--ink);background:var(--card);margin-top:30px;border-radius:2px}
+.tab{padding:10px 18px;font:600 15px var(--body);border-right:1px solid var(--line)}
+.tab:last-child{border-right:0}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--card)}
+.entries{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:20px}
+.entry{padding:20px;display:flex;flex-direction:column;gap:6px}
+.entry__t{font:700 22px var(--disp);overflow-wrap:anywhere}
+.entry__t span{color:var(--ox)}
+.entry__m{font:400 13px var(--mono);color:var(--soft)}
+.entry__f{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.empty{padding:28px;border:1px dashed var(--soft);border-radius:2px;color:var(--soft);grid-column:1/-1}
+.empty b{display:block;font:700 21px var(--disp);color:var(--ink);margin-bottom:4px}
+.back{display:inline-block;font:500 15px var(--body);border-bottom:1px solid var(--ink);margin-bottom:20px}
+.estate1{padding:28px;margin-top:6px}
+
+/* footer */
+.foot{margin-top:70px;padding-top:24px;border-top:1px solid var(--ink);font-size:14px;color:var(--soft)}
+.foot nav{display:flex;flex-wrap:wrap;gap:6px 18px;font:500 14px var(--body);color:var(--ink)}
+.foot nav a{border-bottom:1px solid transparent}
+.foot nav a:hover{border-bottom-color:var(--ink)}
+.foot .ca{margin-top:14px;font:400 13px var(--mono);color:var(--ink);overflow-wrap:anywhere}
+.foot .risk-line{margin-top:12px;max-width:720px}
+.foot .status-line{margin-top:14px}
+
+/* wallet modal, toast */
+.wm{position:fixed;inset:0;z-index:60;display:none;place-items:center;background:rgba(27,22,19,.55);padding:18px}
+.wm.on{display:grid}
+.wm__c{position:relative;width:min(420px,100%);background:var(--card);border:1px solid var(--ink);box-shadow:var(--inset),0 24px 50px -20px rgba(0,0,0,.5);padding:26px 22px 22px}
+.wm__c h3{font:700 26px var(--disp)}
+.wm__c p{margin:8px 0 16px;color:var(--soft);font-size:14px}
+.wm__x{position:absolute;top:10px;right:12px;font-size:28px;line-height:1;width:40px;height:40px}
+.wm__l{display:grid;gap:8px}
+.wm__b{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border:1px solid var(--ink);background:var(--paper);font:600 16px var(--disp);text-align:left}
+.wm__b:hover{background:#fff}
+.wm__b i{width:22px;height:22px;border-radius:50%;border:1px solid var(--ink);flex:none}
+.wm__b span{flex:1}
+.wm__b em{font:500 11px var(--mono);font-style:normal;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+#toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,16px);background:var(--ink);color:var(--card);font:500 15px var(--body);padding:12px 20px;border-radius:2px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:70;max-width:calc(100vw - 32px);text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ============ INTRO ============ */
+.intro{position:fixed;inset:0;z-index:100;background:var(--ink);display:grid;place-items:center;overflow:hidden;transition:opacity .3s ease}
+.intro.out{opacity:0;pointer-events:none}
+.i-sheet{position:relative;width:min(760px,92vw);aspect-ratio:1.45;background:var(--card);will-change:transform,clip-path;transform:translateY(70vh);clip-path:inset(0 0 66.67% 0)}
+.i-crease{position:absolute;left:0;right:0;height:2px;background:linear-gradient(rgba(27,22,19,.18),rgba(255,255,255,.6))}
+.i-rules{position:absolute;left:7%;right:7%;top:26%;bottom:14%;display:flex;flex-direction:column;justify-content:space-between}
+.i-rules i{display:block;height:1px;background:var(--line);transform-origin:left;transform:scaleX(0)}
+.i-title{position:absolute;left:7%;top:6%;font:700 clamp(26px,6vw,54px)/1 var(--disp);letter-spacing:.12em;min-height:1em}
+.i-title::after{content:"";display:inline-block;width:3px;height:.8em;background:var(--ox);margin-left:4px;vertical-align:-.05em;animation:blink .8s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.i-art{position:absolute;left:4%;top:20%;width:92%;height:56%;overflow:visible}
+.i-cap{position:absolute;left:7%;bottom:6%;max-width:62%;font:italic 600 clamp(14px,2.7vw,26px)/1.2 var(--disp);color:var(--ink)}
+.i-seal{position:absolute;right:4%;bottom:3%;width:21%;aspect-ratio:1;opacity:0}
+.i-seal img{width:100%;height:100%;display:block;position:relative;z-index:1}
+.i-wax{position:absolute;inset:4%;border-radius:50%;background:var(--ox);transform:scale(0)}
+.i-ring{position:absolute;inset:0;width:100%;height:100%;z-index:2;overflow:visible}
+.i-bar{position:fixed;left:0;right:0;bottom:0;padding:0 16px 22px;text-align:center;font:500 12px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--line)}
+.i-bar i{position:absolute;left:0;bottom:0;height:4px;background:var(--ox);width:0}
+.i-skip{position:fixed;top:18px;right:18px;z-index:2;color:var(--card);border:1px solid rgba(251,246,236,.6);padding:8px 16px;font:500 14px var(--body);border-radius:2px}
+.i-skip:focus-visible{outline-color:var(--card)}
+
+/* Twitter button */
+.chrome__r{display:flex;align-items:center;gap:10px}
+.tw{display:inline-flex;align-items:center;font:500 13px var(--mono);letter-spacing:.04em;padding:9px 14px;border:1px solid var(--gold);border-radius:3px;cursor:pointer;transition:background .2s,color .2s,translate .2s}
+.chrome .tw{color:var(--card,#FBF6EC)}
+.chrome .tw:hover{background:var(--gold);color:var(--ink);translate:0 -1px}
+.tw--room{position:fixed;top:22px;right:144px;z-index:7;padding:8px 14px;background:var(--ox);border-color:var(--ox);color:var(--card)}
+.tw--room:hover{background:var(--ox-d);translate:0 -1px}
+@media (max-width:900px){
+  .tw--room{top:20px;right:12px;padding:7px 12px;font-size:12px}
+  .room .counter{top:21px;right:102px;font-size:11px;padding:6px 9px}
+}
+@media (max-width:520px){
+  .room .counter{width:82px;top:18px;right:100px;font-size:9px;line-height:1.35;padding:3px 6px;text-align:center}
+  .room .counter b{font-size:12px;margin-left:3px}
+  .chrome{padding-left:10px;padding-right:10px;column-gap:6px}
+  .chrome .brand{font-size:17px;gap:6px}
+  .chrome .brand .mk{width:28px;height:28px}
+  .chrome__r{gap:6px}
+  .chrome .tw,.chrome .wallet{font-size:11px;padding:8px 8px}
+}
+
+/* ============ responsive ============ */
+@media (max-width:900px){
+  .chrome{flex-wrap:wrap;padding:10px 14px;gap:8px 12px}
+  .nav{order:3;width:100%;overflow-x:auto;margin:0 -6px}
+  .nav a{white-space:nowrap;padding:6px 8px;font-size:14px}
+  .main{padding-top:128px}
+  .vit{grid-template-columns:1fr;gap:28px}
+  .steps,.small{grid-template-columns:1fr}
+}
+@media (max-width:700px){
+  .main{padding-left:16px;padding-right:16px}
+  .form,.opts{grid-template-columns:1fr}
+  .coins{grid-template-columns:1fr}
+  .arrow{transform:rotate(90deg);height:24px}
+  .terms{padding:4px 14px}
+  .terms__r{grid-template-columns:1fr;gap:2px}
+  .trust{grid-template-columns:1fr}
+  .seal-stat{width:120px;height:120px}
+  .seal-stat b{font-size:28px}
+  .vit__form{flex-direction:column}
+  .signed .stamp{position:static;margin-bottom:12px}
+  .tabs{display:flex}
+  .tab{flex:1;padding:10px 8px;font-size:14px}
+  .brand{font-size:19px}
+  .brand .mk{width:32px;height:32px}
+}
+@media (max-width:360px){
+  .h{font-size:34px}
+  .seg__row span{padding:10px 8px;font-size:13px}
+  .seal-stat{width:96px;height:96px;padding:8px}
+  .seal-stat b{font-size:24px}
+  .seal-stat span{font-size:11px}
+  .btn{padding:0 16px}
+}
+
+/* ============ MOTION (transform and opacity only; all of it off under reduced motion) ============ */
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}}
+@keyframes place{0%{opacity:0;transform:translateY(-70px) rotate(-9deg) scale(1.12)}60%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes placeUp{0%{opacity:0;transform:translateY(46px)}100%{opacity:1;transform:none}}
+@keyframes docIn{0%{opacity:0;transform:translateY(calc(-50% + 60px)) rotate(5deg)}100%{opacity:1;transform:translateY(-50%) rotate(1.2deg)}}
+@keyframes docInM{0%{opacity:0;transform:translateY(40px) rotate(3deg)}100%{opacity:1;transform:rotate(.6deg)}}
+@keyframes stampIn{0%{opacity:0;transform:scale(2.3) rotate(-24deg)}55%{opacity:1}100%{opacity:1;transform:rotate(12deg)}}
+@keyframes thump{0%,90%,100%{scale:1}94%{scale:.88}97%{scale:1.05}}
+@keyframes slam{0%{opacity:0;transform:scale(2.4) rotate(-16deg)}60%{opacity:1;transform:scale(.94) rotate(-2deg)}100%{opacity:1;transform:rotate(-3deg)}}
+@keyframes jolt{0%,100%{translate:0 0}25%{translate:-4px 2px}50%{translate:3px -2px}75%{translate:-1px 1px}}
+@keyframes popS{0%{scale:.3;opacity:0}70%{scale:1.2;opacity:1}100%{scale:1;opacity:1}}
+@keyframes popS2{0%{scale:.5}70%{scale:1.2}100%{scale:1}}
+@keyframes ring{from{transform:scale(1);opacity:.7}to{transform:scale(1.8);opacity:0}}
+@keyframes sign{0%{stroke-dashoffset:1;opacity:1}30%{stroke-dashoffset:0}88%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes march{to{stroke-dashoffset:-14}}
+@keyframes feeDrop{0%{transform:translateY(-22px);opacity:0}15%{opacity:1}55%{transform:translateY(30px);opacity:1}62%,100%{transform:translateY(34px);opacity:0}}
+@keyframes travel{0%{transform:translateX(0);opacity:0}12%{opacity:1}85%{opacity:1}100%{transform:translateX(120px);opacity:0}}
+@keyframes ink{to{transform:rotate(-1deg) scaleX(1)}}
+@keyframes sealDrop{0%{opacity:0;transform:translateY(-90px) rotate(-30deg) scale(1.3)}55%{opacity:1;transform:translateY(6px) rotate(-6deg) scale(.96)}75%{transform:translateY(-4px) rotate(-9deg)}100%{opacity:1;transform:rotate(-8deg)}}
+@keyframes flashRow{from{background-color:rgba(122,31,43,.14)}to{background-color:transparent}}
+@keyframes dots{to{width:1.25em}}
+@keyframes sweep{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes flutter{0%,100%{transform:rotate(0)}25%{transform:rotate(2.5deg)}50%{transform:rotate(-2deg)}75%{transform:rotate(1deg)}}
+@keyframes fromL{from{opacity:0;transform:translateX(-40px) rotate(-2deg)}to{opacity:1;transform:none}}
+@keyframes fromR{from{opacity:0;transform:translateX(40px) rotate(2deg)}to{opacity:1;transform:none}}
+@keyframes dropIn{from{opacity:0;transform:translateY(-40px) rotate(-2.5deg) scale(.96)}to{opacity:1;transform:none}}
+@keyframes stat{0%{opacity:0;transform:scale(1.7) rotate(-14deg)}60%{opacity:1;transform:scale(.95) rotate(2deg)}100%{opacity:1;transform:none}}
+
+/* desk: objects are placed, doc slides in, seal stamps, then idle life */
+body.live .o{animation:place .85s cubic-bezier(.2,.9,.3,1.15) both;animation-delay:calc(.25s + var(--k,0)*.11s)}
+.o{translate:var(--px,0) var(--py,0);transition:translate .6s cubic-bezier(.2,.8,.2,1)}
+body.live .room__doc{animation:docIn .9s cubic-bezier(.2,.8,.2,1) .1s both}
+.room__doc{translate:var(--dx,0) var(--dy,0);transition:translate .7s cubic-bezier(.2,.8,.2,1)}
+body.live .room__seal{animation:stampIn .55s cubic-bezier(.3,1.5,.5,1) 1s both,thump 8s ease-in-out 3s infinite}
+body.live .counter,body.live .hint,body.live .sound,body.live .room__brand{animation:rise .6s cubic-bezier(.2,.8,.2,1) .9s both}
+.room__doc h2 em{position:relative;width:fit-content}
+.room__doc h2 em::after,.h .d::after{content:"";position:absolute;left:2px;right:-4px;bottom:.02em;height:.065em;min-height:3px;background:var(--ox);opacity:.8;border-radius:3px;transform-origin:left;transform:rotate(-1deg) scaleX(0)}
+body.live .room__doc h2 em::after{animation:ink .9s cubic-bezier(.6,0,.2,1) 1.3s forwards}
+.sig{stroke-dasharray:1;animation:sign 6s ease-in-out infinite}
+.rec{animation:blink 1.1s steps(1) infinite}
+.obj .cover{transform-box:fill-box;transform-origin:left center;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.obj:hover .cover,.obj:focus-visible .cover,.obj.sel .cover{transform:scaleX(.8) skewY(-3deg)}
+.obj .folders path{transition:transform .4s cubic-bezier(.2,.9,.3,1.3)}
+.obj .folders path:nth-child(2){transition-delay:.04s}.obj .folders path:nth-child(3){transition-delay:.08s}.obj .folders path:nth-child(4){transition-delay:.12s}
+.obj:hover .folders path,.obj:focus-visible .folders path{transform:translateY(-8px)}
+.obj .wseal{transform-box:fill-box;transform-origin:center;transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
+.obj:hover .wseal,.obj:focus-visible .wseal{transform:rotate(-20deg) scale(1.15)}
+.o--x .obj svg{transform-origin:top center}
+.o--x .obj:hover svg,.o--x .obj:focus-visible svg{animation:flutter .9s ease-in-out}
+.o--vitals .obj:hover .ekg{animation-duration:1s}
+.tree .pulse{opacity:0;transform-box:fill-box;transform-origin:center}
+body.live .tree .pulse{animation:ring 2.8s ease-out 25s infinite}
+.counter b{display:inline-block}
+.counter b.bump{animation:popS2 .5s cubic-bezier(.3,1.7,.5,1)}
+
+/* chrome and page entry */
+.nav{position:relative}
+.nav a.on{border-bottom-color:transparent}
+.nav__ink{position:absolute;left:0;bottom:0;height:2px;width:var(--w,0);transform:translateX(var(--x,0));background:var(--ox);opacity:0;pointer-events:none;transition:transform .45s cubic-bezier(.2,.9,.3,1.1),width .45s cubic-bezier(.2,.9,.3,1.1),opacity .2s}
+.page{transform:translateY(26px);transition:opacity .4s ease,transform .55s cubic-bezier(.2,.8,.2,1),visibility .4s}
+.page.enter .main > :not([data-rv]){animation:rise .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*70ms + 80ms)}
+.h .d{position:relative;width:fit-content}
+.page.on .h .d::after{animation:ink .9s cubic-bezier(.6,0,.2,1) .5s forwards}
+[data-rv]{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i,0)*110ms)}
+[data-rv].seen{opacity:1;transform:none}
+.btn:hover{translate:0 -1px}
+.btn span[aria-hidden]{display:inline-block;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.btn:hover span[aria-hidden]{transform:translateX(4px)}
+.entry,.reg__i,.wl,.step{transition:translate .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
+.entry:hover,.reg__i:hover,.wl:hover,.step:hover{translate:0 -3px;box-shadow:var(--inset),var(--lift)}
+.msg.busy::after{content:"...";display:inline-block;overflow:hidden;vertical-align:bottom;width:0;animation:dots 1.1s steps(4,end) infinite}
+#toast{transform:translate(-50%,24px) rotate(-3deg);transition:opacity .25s,transform .45s cubic-bezier(.3,1.5,.5,1)}
+#toast.on{transform:translate(-50%,0) rotate(-.6deg)}
+.wm.on{animation:fadeIn .25s ease both}
+.wm.on .wm__c{animation:dropIn .5s cubic-bezier(.2,1.2,.4,1) both}
+.wm.on .wm__b{animation:rise .4s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.15s + var(--i,0)*50ms)}
+
+/* will */
+.flow li i{transition:background .3s,color .3s,border-color .3s}
+.flow li.on i{animation:popS2 .45s cubic-bezier(.3,1.7,.5,1)}
+.flow li.done i{animation:popS .45s cubic-bezier(.3,1.7,.5,1)}
+.res.deal #coinA{animation:fromL .6s cubic-bezier(.2,.8,.2,1) both}
+.res.deal #coinB{animation:fromR .6s cubic-bezier(.2,.8,.2,1) .12s both}
+.res.deal .arrow{animation:popS .5s cubic-bezier(.3,1.6,.5,1) .4s both}
+.res.deal .terms{animation:rise .5s cubic-bezier(.2,.8,.2,1) .25s both}
+.res.deal .terms__r{animation:rise .45s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.35s + var(--i,0)*60ms)}
+.res.deal .gate{animation:rise .45s cubic-bezier(.2,.8,.2,1) .8s both}
+.res.deal .gate::before{animation:popS .5s cubic-bezier(.3,1.7,.5,1) 1.05s both}
+.res.deal .act,.res.deal .trust{animation:rise .45s cubic-bezier(.2,.8,.2,1) .95s both}
+.terms__r.flash{animation:flashRow 1.1s ease-out}
+.signed .stamp{right:96px}
+.signed__seal{position:absolute;right:-18px;top:-30px;width:88px;height:88px;transform:rotate(-8deg);filter:drop-shadow(0 4px 3px rgba(27,22,19,.25));pointer-events:none}
+.signed.fresh{animation:rise .6s cubic-bezier(.2,.8,.2,1) both,jolt .3s .95s}
+.signed.fresh .stamp{animation:slam .55s cubic-bezier(.3,1.4,.5,1) .6s both}
+.signed.fresh .signed__seal{animation:sealDrop .8s cubic-bezier(.2,.9,.3,1) .35s both}
+
+/* vitals */
+.vekg{display:block;width:100%;height:58px;margin:0 0 16px;background:var(--ink);border-radius:3px}
+.vekg .grid{stroke:#3A322C;stroke-width:1}
+.vekg .base{fill:none;stroke:#4A3E36;stroke-width:2;stroke-linejoin:round}
+.vekg .beam{fill:none;stroke:var(--paper);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:.26 .74;animation:sweep 1.5s linear infinite}
+.vekg--fading .beam{stroke:var(--gold);animation-duration:3.2s}
+.vekg--dead .beam{stroke:#8C847B;stroke-dasharray:none;animation:none}
+.vekg .dot{fill:var(--ox)}
+.vekg--dead .dot{animation:blink 1.4s steps(1) infinite}
+.vcard.fresh .vekg{animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
+.vcard.fresh .stamp{animation:slam .55s cubic-bezier(.3,1.4,.5,1) .3s both}
+.vcard.fresh .vcard__why,.vcard.fresh .kv,.vcard.fresh .src{animation:rise .45s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.25s + var(--i,0)*55ms)}
+.vcard.fresh.is-dead{animation:jolt .35s .8s}
+
+/* how */
+.howfig{margin:30px 0 0;padding:14px 18px 6px;max-width:760px}
+.howfig svg{display:block;width:100%;height:auto}
+.howfig .march{fill:none;stroke:var(--ink);stroke-width:2;stroke-dasharray:6 8;animation:march 1s linear infinite}
+.howfig .drop{animation:feeDrop 2.4s ease-in infinite both;animation-delay:var(--d,0s)}
+.howfig .travel{animation:travel 3.2s cubic-bezier(.5,0,.4,1) infinite both}
+.howfig .hpulse{transform-box:fill-box;transform-origin:center;animation:ring 2.4s ease-out infinite}
+.fees div{position:relative}
+.fee-bar{position:absolute;left:0;bottom:-1px;height:3px;width:100%;background:var(--ox);transform-origin:left;transform:scaleX(0);transition:transform 1.1s cubic-bezier(.2,.8,.2,1) .35s}
+.fees.seen .fee-bar{transform:scaleX(var(--w))}
+
+/* estate */
+.page.on .seal-stat{animation:stat .6s cubic-bezier(.3,1.3,.5,1) both;animation-delay:calc(.3s + var(--i,0)*.13s)}
+.tabs{position:relative}
+.tab{position:relative;z-index:1;transition:color .3s}
+.tabs__ink{position:absolute;top:0;bottom:0;left:0;width:var(--w,0);transform:translateX(var(--x,0));background:var(--ink);z-index:0;transition:transform .4s cubic-bezier(.2,.9,.3,1.1),width .4s cubic-bezier(.2,.9,.3,1.1)}
+.tabs.inked .tab[aria-selected="true"]{background:transparent}
+.entries.flip > *,.ward__list.flip > *{animation:rise .45s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*70ms)}
+
+@media (max-width:900px){
+  body.live .o{animation-name:placeUp}
+  body.live .room__doc{animation-name:docInM}
+  .o,.room__doc{translate:none}
+}
+@media (max-width:700px){
+  .signed .stamp{right:auto}
+  .signed__seal{width:62px;height:62px;right:-6px;top:-24px}
+}
+
+/* ============ DESK PAGES: every page is a document on a leather desk ============ */
+:root{--leather:#2A211C;--mute:#CFC3AE}
+.page{background:radial-gradient(120% 70% at 50% 0%,#3B2F28 0%,var(--leather) 55%,#1E1713 100%)}
+.chrome{background:var(--ink);border-bottom:1px solid #000;color:var(--card)}
+.nav a{color:var(--mute)}
+.nav a:hover,.nav a.on{color:var(--card)}
+.nav__ink{background:var(--gold)}
+.wallet{background:var(--card);color:var(--ink);border-color:var(--card);box-shadow:none}
+.wallet.on{background:var(--ox);border-color:var(--ox);color:var(--card)}
+.main{max-width:1120px;padding:104px 28px 40px;overflow-x:clip}
+.ledger .h{font-size:clamp(34px,4vw,52px)}
+.mon__read b{font-size:15px}
+.sheet{position:relative;isolation:isolate;color:var(--ink);padding:clamp(24px,4.2vw,60px)}
+.sheet::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--card);border-radius:2px;box-shadow:0 34px 60px -24px rgba(0,0,0,.75),0 10px 22px -10px rgba(0,0,0,.55)}
+.sheet::after{content:"";position:absolute;inset:0;z-index:-2;background:#E4D9C5;border-radius:2px;transform:rotate(-1.1deg) translate(-7px,9px);box-shadow:0 16px 30px -14px rgba(0,0,0,.6)}
+.sheet--sub{margin-top:40px;padding-top:clamp(22px,3vw,40px);padding-bottom:clamp(22px,3vw,40px)}
+.sheet--sub::after{transform:rotate(.8deg) translate(6px,8px)}
+.sheet__head{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 14px;font:500 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--soft);padding-bottom:12px;border-bottom:3px double var(--ink);margin-bottom:30px}
+.sheet .card{background:#F5EEE1;box-shadow:inset 0 0 24px rgba(27,22,19,.05)}
+.page.enter .sheet > :not([data-rv]):not(.clip){animation:rise .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*60ms + 160ms)}
+.foot{color:var(--mute);border-top-color:rgba(251,246,236,.22)}
+.foot nav{color:var(--card)}
+.foot .ca{color:var(--card)}
+.foot .status-line{background:rgba(251,246,236,.06);color:var(--card)}
+.back{border-bottom-color:var(--ink)}
+
+/* will: a will with blanks to fill */
+.deed{margin-top:34px;font:600 clamp(21px,2.4vw,30px)/1.5 var(--disp)}
+.deed__p{margin:0 0 26px}
+.deed__p--s{font-size:clamp(18px,1.9vw,23px);color:var(--soft)}
+.blank{display:inline-flex;flex-direction:column;vertical-align:baseline;margin:0 6px;max-width:100%}
+.blank__in{width:min(46ch,72vw);max-width:100%;font:400 15px var(--mono);color:var(--ink);background:transparent;border:0;border-bottom:2px solid var(--ink);padding:8px 2px 5px;border-radius:0;transition:border-color .2s,background .2s}
+.blank__in::placeholder{color:#857869}
+.blank__in:focus-visible{outline:none;border-bottom-color:var(--ox);background:rgba(122,31,43,.05)}
+.blank__cap{font:500 10.5px/1.7 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+.blank--fixed .blank__fix{font:500 17px var(--mono);color:var(--ink);border-bottom:2px solid var(--ink);padding:2px 10px 3px}
+fieldset.circle{border:0;margin:0 0 26px;padding:0;min-width:0}
+fieldset.circle legend{font:500 10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-bottom:10px}
+.opt{position:relative;display:inline-block;margin:0 18px 10px 0;cursor:pointer}
+.opt input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer;z-index:1}
+.opt span{position:relative;display:inline-block;padding:3px 12px;font:600 clamp(18px,2vw,24px)/1.3 var(--disp);color:var(--soft);transition:color .25s}
+.opt input:checked+span{color:var(--ink)}
+.opt span::after{content:"";position:absolute;inset:-9px -12px;pointer-events:none;clip-path:inset(0 100% 0 0);transition:clip-path .55s cubic-bezier(.6,0,.2,1);
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 60' preserveAspectRatio='none'%3E%3Cpath d='M34 9 C 86 1, 172 3, 193 22 C 207 42, 140 58, 80 56 C 22 54, 3 41, 8 25 C 13 11, 62 4, 116 6' fill='none' stroke='%237A1F2B' stroke-width='2.4' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.opt input:checked+span::after{clip-path:inset(0 0 0 0)}
+.opt input:focus-visible+span{outline:2px solid var(--ox);outline-offset:8px}
+.sched{font:500 12px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ox);border-top:3px double var(--ink);padding-top:18px;margin:4px 0 18px}
+.sigblock{display:flex;flex-wrap:wrap;align-items:flex-end;gap:30px 26px;margin:30px 0 38px}
+.sigline{position:relative;flex:1 1 300px;max-width:460px;min-height:58px;border-bottom:2px solid var(--ink);display:flex;align-items:flex-end;padding:0 6px 4px}
+.sigline__ink{font:italic 600 30px/1 var(--disp);color:var(--ox-d);white-space:nowrap}
+.sigline__ink.on{animation:write 1.2s cubic-bezier(.5,0,.3,1) both}
+@keyframes write{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.sigline__cap{position:absolute;left:0;bottom:-22px;font:500 10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+.sigblock__seal{width:92px;height:92px;transform:rotate(-8deg);filter:drop-shadow(0 4px 3px rgba(27,22,19,.3))}
+.sigblock__seal.drop{animation:sealDrop .8s cubic-bezier(.2,.9,.3,1) .5s both}
+.sigblock .act{margin-top:0}
+.wills h3{margin:0}
+
+/* vitals: patient chart on a clipboard */
+.chart{margin-top:22px}
+.clip{position:absolute;top:-24px;left:50%;width:170px;height:48px;margin-left:-85px;background:#3A312B;border-radius:10px 10px 4px 4px;box-shadow:inset 0 -6px 0 #2A231F,0 8px 14px -6px rgba(0,0,0,.6);z-index:2}
+.clip::after{content:"";position:absolute;left:50%;top:12px;width:44px;height:12px;margin-left:-22px;border-radius:6px;background:var(--leather);box-shadow:inset 0 2px 3px rgba(0,0,0,.6)}
+.chart .vit{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);align-items:stretch}
+.monitor{position:relative;display:flex;flex-direction:column;background:#15110E;border:10px solid #2F2722;border-radius:14px;padding:14px 16px 16px;color:var(--paper);box-shadow:inset 0 0 40px rgba(0,0,0,.7),0 18px 30px -16px rgba(0,0,0,.6);min-height:300px}
+.mon__top{display:flex;justify-content:space-between;gap:10px;font:500 11px var(--mono);letter-spacing:.16em;color:#B9AE9E}
+.mon__live{color:#D6B46A}
+.mon__live::before{content:"● ";animation:blink 1.2s steps(1) infinite}
+.mon__name{margin-top:8px;font:600 22px var(--disp);color:var(--paper);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.monitor .vekg{flex:1;min-height:120px;height:auto;margin:6px 0 10px;background:none}
+.mon__read{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;border-top:1px solid #3A322C;padding-top:12px}
+.mon__read small{display:block;font:500 10px var(--mono);letter-spacing:.14em;color:#A99E8F}
+.mon__read b{font:500 16px var(--mono);color:var(--paper);overflow-wrap:anywhere}
+.monitor--dead .mon__read b{color:#E3A7AE}
+.vekg--idle .beam{stroke:#6E645A;stroke-dasharray:.08 .92;animation-duration:3.5s}
+.chart .vcard{background:none;border:0;box-shadow:none;padding:0;margin-top:34px;min-height:0;border-top:3px double var(--ink);padding-top:24px}
+.chart .vcard .stamp{font-size:24px;padding:12px 22px 11px}
+.kvs{display:grid;grid-template-columns:1fr 1fr;column-gap:36px}
+.ward__head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 20px;margin-bottom:20px}
+.ward__note{font:400 13px/1.5 var(--body);color:var(--soft);max-width:560px;margin-top:4px}
+.ward__list{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.bed{display:flex;flex-direction:column;gap:8px;padding:14px;border:1px solid var(--ink);background:#F5EEE1;text-align:left;min-width:0;transition:translate .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
+.bed:hover,.bed:focus-visible{translate:0 -3px;box-shadow:var(--lift)}
+.bed__top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.bed__no{font:500 10px var(--mono);letter-spacing:.14em;color:var(--soft)}
+.bed__id{display:flex;align-items:center;gap:10px;min-width:0}
+.bed__id .coin__img{width:34px;height:34px;font-size:14px}
+.bed__name{font:600 17px/1.2 var(--disp);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bed__sub{font:400 12px var(--mono);color:var(--soft)}
+.bed .vekg{height:34px;margin:0}
+.stamp--s{font-size:10.5px;padding:5px 8px 4px;border-width:3px;letter-spacing:.14em}
+.reg h3{margin-bottom:0}
+
+/* how: a deed */
+.deedsheet .howfig{border:0;box-shadow:none;background:#F5EEE1;max-width:none}
+.deedsheet .steps{gap:0;margin-top:40px;border-top:3px double var(--ink)}
+.deedsheet .step{background:none;border:0;box-shadow:none;border-right:1px solid var(--line);padding:26px 28px 10px;border-radius:0}
+.deedsheet .step:first-child{padding-left:0}
+.deedsheet .step:last-child{border-right:0;padding-right:0}
+.deedsheet .step:hover{translate:none;box-shadow:none}
+.deedsheet .step__n{letter-spacing:.16em;text-transform:uppercase}
+.deedsheet .step__t{font-size:32px}
+.deedsheet .step p::first-letter{float:left;font:700 2.7em/.9 var(--disp);color:var(--ox);margin:4px 8px 0 0}
+.deedsheet .fees{background:none;border:0;box-shadow:none;padding:20px 0 0;border-top:3px double var(--ink);margin-top:40px}
+.deedsheet .small div{background:none;border:0;border-top:1px solid var(--ink);padding:16px 0 0}
+.deedsheet .risk{transform:rotate(-.8deg);border:5px double var(--ox);margin-top:36px}
+
+/* estate: an open ledger */
+.ledger{display:grid;grid-template-columns:1fr 1.15fr;padding:0}
+.ledger__l,.ledger__r{position:relative;padding:clamp(24px,3.6vw,50px);min-width:0}
+.ledger__l{background:linear-gradient(to left,rgba(27,22,19,.10),transparent 46px)}
+.ledger__r{background:linear-gradient(to right,rgba(27,22,19,.13),transparent 46px)}
+.ledger__r::before{content:"";position:absolute;top:0;bottom:0;left:calc(clamp(24px,3.6vw,50px) + 44px);width:1px;background:rgba(122,31,43,.4)}
+.ledger .seal-stat{width:118px;height:118px}
+.ledger .seal-stat b{font-size:28px}
+.ledger .seals{gap:12px}
+.ledger__cols,.lrow{display:grid;grid-template-columns:44px minmax(0,1.7fr) minmax(0,1fr) minmax(0,.7fr) minmax(0,.6fr);gap:12px;align-items:center}
+.ledger__cols{font:500 10px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--soft);border-bottom:3px double var(--ink);padding:62px 0 8px}
+.ledger .entries{display:block;margin-top:0}
+.lrow{min-height:48px;border-bottom:1px solid var(--line);font:400 13px var(--mono);color:var(--ink)}
+a.lrow:hover{background:rgba(122,31,43,.05)}
+.lrow__n{color:var(--ox);padding-left:2px}
+.lrow__t{font:600 16px var(--disp);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lrow--note{display:block;padding:14px 0 14px 56px;font:italic 500 17px/1.45 var(--disp);color:var(--ox)}
+.lrow--note b{display:block;font-style:normal;font-weight:700;color:var(--ink)}
+
+/* home: the ward report on telegraph tape */
+.tape{position:fixed;z-index:6;top:24px;left:clamp(170px,15vw,220px);right:250px;height:36px;overflow:hidden;background:var(--card);border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);transform:rotate(-.5deg);box-shadow:0 8px 14px -10px rgba(27,22,19,.55);
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.tape__track{display:flex;width:max-content;animation:tape var(--dur,70s) linear infinite}
+.tape:hover .tape__track,.tape:focus-within .tape__track{animation-play-state:paused}
+@keyframes tape{to{transform:translateX(-50%)}}
+.tape__item{display:inline-flex;align-items:center;gap:9px;padding:0 18px;font:500 12px/36px var(--mono);letter-spacing:.06em;white-space:nowrap;border-right:1px dashed var(--line)}
+a.tape__item:hover{background:rgba(122,31,43,.06)}
+.tape__item b{font-weight:500;color:var(--ox)}
+.tape__st{border:3px double currentColor;padding:0 6px;font-size:10px;line-height:16px;letter-spacing:.12em}
+.tape__st--fading{color:var(--ox)}
+.tape__st--dead{background:var(--ox-d);color:var(--card)}
+body.live .tape{animation:fadeIn .8s ease 1.2s both}
+
+@media (max-width:900px){
+  .tape{top:72px;left:0;right:0;transform:none}
+  .room{padding-top:120px}
+  .chart .vit{grid-template-columns:1fr}
+  .ledger{grid-template-columns:1fr}
+  .ledger__l{background:none;padding-bottom:10px}
+  .ledger__r{background:none;padding-top:0}
+  .ledger__cols{padding-top:8px}
+  .deedsheet .step{border-right:0;border-bottom:1px solid var(--line);padding:22px 0 14px}
+}
+@media (max-width:700px){
+  .main{padding-left:12px;padding-right:12px}
+  .sheet{padding:26px 18px}
+  .sheet::after{transform:rotate(-1deg) translate(-3px,6px)}
+  .blank{display:flex;margin:6px 0 10px;width:100%}
+  .blank__in{width:100%}
+  .blank--fixed{display:inline-flex;width:auto}
+  .mon__read{grid-template-columns:1fr 1fr}
+  .kvs{grid-template-columns:1fr}
+  .ledger__cols,.lrow{grid-template-columns:30px minmax(0,1.6fr) minmax(0,1fr)}
+  .ledger__cols span:nth-child(n+4),.lrow > :nth-child(n+4){display:none}
+  .ledger__r::before{left:calc(18px + 30px)}
+  .lrow--note{padding-left:42px}
+  .clip{width:120px;margin-left:-60px}
+  .sigline__ink{font-size:24px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .tape{overflow-x:auto}
+  .opt span::after{transition:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
+  .obj:hover,.obj:focus-visible,.obj.sel,.obj.go{transform:rotate(var(--r))}
+  .obj:hover::before,.obj:focus-visible::before,.obj.sel::before{transform:translateY(8px);opacity:.75}
+  body.live .tree .ln{stroke-dashoffset:0}
+  body.live .tree .cn{opacity:1;transform:none}
+  .page{transform:none}
+  [data-rv]{opacity:1!important;transform:none!important}
+  .h .d::after,.room__doc h2 em::after{transform:rotate(-1deg) scaleX(1)}
+  .fee-bar{transform:scaleX(var(--w))!important}
+  .sig,.vekg .beam,.ekg{stroke-dasharray:none}
+  .howfig .drop,.howfig .travel,.tree .pulse{display:none}
+  .o,.room__doc{translate:none!important}
+  .obj:hover .cover,.obj:hover .folders path,.obj:hover .wseal{transform:none}
+}
+@media (prefers-reduced-motion:reduce) and (max-width:900px){.obj:hover,.obj:focus-visible,.obj.sel,.obj.go{transform:none}}
+</style>
+</head>
+<body data-route="room">
+
+<h1 class="sr">HEIR: Every coin dies. Name who gets what’s left.</h1>
+
+<!-- INTRO (7 s, once per session) -->
+<div class="intro" id="intro" role="presentation">
+  <div class="i-sheet" id="iSheet" aria-hidden="true">
+    <i class="i-crease" style="top:33.33%"></i><i class="i-crease" style="top:66.67%"></i>
+    <div class="i-rules" id="iRules"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="i-title" id="iTitle"></div>
+    <svg class="i-art" viewBox="0 0 600 240" preserveAspectRatio="xMidYMid meet">
+      <g id="iCoinA" opacity="0">
+        <circle cx="110" cy="120" r="48" fill="#7A1F2B" stroke="#1B1613" stroke-width="2"/>
+        <circle id="iGrey" cx="110" cy="120" r="48" fill="#9C948A" opacity="0"/>
+        <circle cx="110" cy="120" r="38" fill="none" stroke="#FBF6EC" stroke-width="1.5" opacity=".5"/>
+        <path id="iPulse" d="M70 120 H88 L96 98 L108 146 L118 104 L125 120 H150" fill="none" stroke="#FBF6EC" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path id="iFlat" d="M70 120 H150" fill="none" stroke="#FBF6EC" stroke-width="4" stroke-linecap="round" opacity="0"/>
+      </g>
+      <path id="iLine" d="M160 120 C 250 20, 350 220, 432 120" fill="none" stroke="#1B1613" stroke-width="3" stroke-linecap="round"/>
+      <g id="iCoinB" opacity="0">
+        <circle cx="490" cy="120" r="56" fill="#7A1F2B" stroke="#1B1613" stroke-width="2"/>
+        <circle cx="490" cy="120" r="45" fill="none" stroke="#B08A3E" stroke-width="3"/>
+        <path d="M452 120 H470 L478 100 L490 142 L500 106 L507 120 H528" fill="none" stroke="#FBF6EC" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <g id="iTravel"><circle r="8" fill="#B08A3E" stroke="#1B1613" stroke-width="1.5" opacity="0"/><circle r="8" fill="#B08A3E" stroke="#1B1613" stroke-width="1.5" opacity="0"/><circle r="8" fill="#B08A3E" stroke="#1B1613" stroke-width="1.5" opacity="0"/><circle r="8" fill="#B08A3E" stroke="#1B1613" stroke-width="1.5" opacity="0"/></g>
+      <g id="iPen" opacity="0"><g transform="rotate(-35)"><path d="M0 0 L-7 -16 L7 -16 Z" fill="#1B1613"/><rect x="-7" y="-70" width="14" height="54" rx="3" fill="#7A1F2B" stroke="#1B1613" stroke-width="1.5"/><rect x="-7" y="-30" width="14" height="5" fill="#B08A3E"/></g></g>
+    </svg>
+    <div class="i-cap" id="iCap"></div>
+    <div class="i-seal" id="iSeal">
+      <span class="i-wax" id="iWax"></span>
+      <img src="assets/seal-512.webp" alt="" width="512" height="512">
+      <svg class="i-ring" viewBox="0 0 100 100"><circle id="iRing" cx="50" cy="50" r="31" fill="none" stroke="#FBF6EC" stroke-width="1.6" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" transform="rotate(-90 50 50)"/></svg>
+    </div>
+  </div>
+  <div class="i-bar"><i id="iBar"></i><span>Opening the estate office</span></div>
+  <button class="i-skip" id="iSkip">Skip</button>
+</div>
+
+<!-- HOME: the probate office desk -->
+<main class="room" aria-label="HEIR estate office">
+  <div class="tape" id="tape" hidden><div class="tape__track" id="tapeTrack"></div></div>
+  <div class="blotter" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <svg class="tree" id="tree" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <path class="ln" pathLength="1" d="M40 640 C 220 600, 300 470, 470 450 S 760 330, 1160 130" style="--d:.2s"/>
+    <path class="ln" pathLength="1" d="M300 540 C 340 450, 380 330, 460 270" style="--d:5s"/>
+    <path class="ln" pathLength="1" d="M520 440 C 600 500, 700 560, 830 570" style="--d:9s"/>
+    <path class="ln" pathLength="1" d="M800 330 C 850 260, 900 220, 1010 236" style="--d:13s"/>
+    <circle class="cn" cx="40" cy="640" r="12" fill="#B3A897" style="--d:.2s"/>
+    <circle class="cn" cx="300" cy="540" r="10" fill="#FBF6EC" style="--d:4.5s"/>
+    <circle class="cn" cx="460" cy="270" r="11" fill="#B08A3E" style="--d:9s"/>
+    <circle class="cn" cx="520" cy="440" r="13" fill="#FBF6EC" style="--d:8.5s"/>
+    <circle class="cn" cx="830" cy="570" r="11" fill="#B08A3E" style="--d:14s"/>
+    <circle class="cn" cx="800" cy="330" r="12" fill="#FBF6EC" style="--d:13s"/>
+    <circle class="cn" cx="1010" cy="236" r="10" fill="#B08A3E" style="--d:18s"/>
+    <circle class="cn" cx="1160" cy="130" r="15" fill="#7A1F2B" style="--d:24s"/>
+    <circle class="pulse" cx="1160" cy="130" r="15" fill="none" stroke="#7A1F2B" stroke-width="2"/>
+    <circle id="treeRunner" r="6" fill="#B08A3E" stroke="#1B1613" stroke-width="1.2" opacity="0">
+      <animateMotion id="treeRun" dur="11s" begin="indefinite" repeatCount="indefinite" path="M40 640 C 220 600, 300 470, 470 450 S 760 330, 1160 130"/>
+    </circle>
+  </svg>
+
+  <a class="room__brand" href="#/" aria-label="HEIR home"><span class="mk" aria-hidden="true"></span><span>HEIR</span></a>
+
+  <section class="room__doc" aria-labelledby="homeH">
+    <img class="room__seal" src="assets/seal-256.webp" alt="" width="256" height="256">
+    <h2 id="homeH"><span>Every coin dies.</span><em>Name who gets what’s left.</em></h2>
+    <p class="ruled">On HEIR every coin names an heir at launch. If the coin goes dark, its fees and reserve go to the heir. Holders follow and claim there.</p>
+    <div class="cta"><a class="btn btn--p" href="#/will">File a will</a><a class="btn" href="#/vitals">Read a coin’s vitals</a></div>
+  </section>
+
+  <a class="tw tw--room" data-tw target="_blank" rel="noopener">Twitter</a>
+  <button class="sound" id="sound" aria-pressed="false">Sound off</button>
+  <div class="counter" aria-live="polite">Estates settled <b id="cnt">0</b></div>
+
+  <nav aria-label="Documents on the desk">
+  <ul class="objs" id="keys">
+    <li class="o o--will"><button class="obj" data-go="will" aria-keyshortcuts="1">
+      <svg viewBox="0 0 160 210" aria-hidden="true">
+        <path d="M2 2 H128 L158 32 V208 H2 Z" fill="#FBF6EC" stroke="#1B1613" stroke-width="2"/>
+        <path d="M128 2 V32 H158" fill="#E9DFCC" stroke="#1B1613" stroke-width="2" stroke-linejoin="round"/>
+        <text x="18" y="40" class="t-disp" font-size="19" fill="#1B1613" font-style="italic">Last Will</text>
+        <g stroke="#D9CDB8" stroke-width="2"><path d="M18 62 H140"/><path d="M18 80 H140"/><path d="M18 98 H140"/><path d="M18 116 H122"/><path d="M18 134 H140"/><path d="M18 152 H96"/></g>
+        <path class="sig" pathLength="1" d="M18 182 c10 -14 16 4 24 -6 s10 -10 16 2 s12 -4 20 -2" fill="none" stroke="#1B1613" stroke-width="2" stroke-linecap="round"/>
+        <image class="wseal" href="assets/seal-128.png" x="104" y="150" width="50" height="50"/>
+      </svg>
+      <span class="obj__l"><kbd>1</kbd>Will</span></button></li>
+    <li class="o o--vitals"><button class="obj" data-go="vitals" aria-keyshortcuts="2">
+      <svg viewBox="0 0 220 132" aria-hidden="true">
+        <rect x="1" y="1" width="218" height="130" rx="6" fill="#FBF6EC" stroke="#1B1613" stroke-width="2"/>
+        <rect x="12" y="12" width="196" height="84" rx="3" fill="#1B1613"/>
+        <g stroke="#3A322C" stroke-width="1"><path d="M12 33 H208 M12 54 H208 M12 75 H208 M51 12 V96 M90 12 V96 M129 12 V96 M168 12 V96"/></g>
+        <path d="M16 58 H64 L74 34 L88 84 L100 42 L108 58 H146 L154 48 L162 58 H204" fill="none" stroke="#5C4A3F" stroke-width="3" stroke-linejoin="round"/>
+        <path class="ekg" pathLength="1" d="M16 58 H64 L74 34 L88 84 L100 42 L108 58 H146 L154 48 L162 58 H204" fill="none" stroke="#F3EBDD" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+        <circle class="rec" cx="24" cy="114" r="5" fill="#7A1F2B"/>
+        <text x="36" y="119" class="t-mono" font-size="13" fill="#1B1613" letter-spacing="2">VITALS</text>
+        <text x="204" y="119" class="t-mono" font-size="13" fill="#574B42" text-anchor="end">72h</text>
+      </svg>
+      <span class="obj__l"><kbd>2</kbd>Vitals</span></button></li>
+    <li class="o o--x" id="keyX"><button class="obj" data-go="x" aria-keyshortcuts="5" aria-label="X, opens in a new tab">
+      <svg viewBox="0 0 200 92" aria-hidden="true">
+        <rect x="1" y="1" width="198" height="90" fill="#FBF6EC" stroke="#1B1613" stroke-width="2"/>
+        <rect x="8" y="8" width="184" height="18" fill="#B08A3E" opacity=".35"/>
+        <text x="14" y="21" class="t-mono" font-size="11" fill="#1B1613" letter-spacing="2">TELEGRAM</text>
+        <text x="14" y="50" class="t-mono" font-size="13" fill="#1B1613">ESTATE OFFICE STOP</text>
+        <text x="14" y="72" class="t-mono" font-size="13" fill="#1B1613">FOLLOW ON X STOP</text>
+        <g fill="#E9DFCC" stroke="#1B1613" stroke-width="1"><circle cx="190" cy="44" r="3"/><circle cx="190" cy="58" r="3"/><circle cx="190" cy="72" r="3"/></g>
+      </svg>
+      <span class="obj__l"><kbd>5</kbd>X</span></button></li>
+    <li class="o o--how"><button class="obj" data-go="how" aria-keyshortcuts="3">
+      <svg viewBox="0 0 224 160" aria-hidden="true">
+        <rect x="14" y="6" width="206" height="150" rx="3" fill="#E9DFCC" stroke="#1B1613" stroke-width="2"/>
+        <g stroke="#D9CDB8" stroke-width="1"><path d="M210 12 V150 M214 12 V150"/></g>
+        <rect x="2" y="2" width="206" height="152" rx="3" fill="#FBF6EC" stroke="#1B1613" stroke-width="1.5"/>
+        <g stroke="#D9CDB8" stroke-width="1"><path d="M40 40 H196 M40 60 H196 M40 80 H196 M40 100 H196 M40 120 H196"/></g>
+        <text x="44" y="56" class="t-mono" font-size="11" fill="#1B1613">100% → estate</text>
+        <text x="44" y="76" class="t-mono" font-size="11" fill="#7A1F2B">0% → creator</text>
+        <text x="44" y="96" class="t-mono" font-size="11" fill="#7A1F2B">0% → HEIR</text>
+        <g class="cover">
+          <rect x="2" y="2" width="206" height="152" rx="5" fill="#7A1F2B" stroke="#1B1613" stroke-width="2"/>
+          <rect x="2" y="2" width="26" height="152" rx="5" fill="#5C1520" stroke="#1B1613" stroke-width="2"/>
+          <rect x="38" y="12" width="160" height="132" fill="none" stroke="#B08A3E" stroke-width="2"/>
+          <rect x="42" y="16" width="152" height="124" fill="none" stroke="#B08A3E" stroke-width="1"/>
+          <rect x="70" y="56" width="96" height="40" fill="#FBF6EC" stroke="#1B1613" stroke-width="1.5"/>
+          <text x="118" y="81" class="t-mono" font-size="13" fill="#1B1613" text-anchor="middle" letter-spacing="2">LEDGER</text>
+        </g>
+      </svg>
+      <span class="obj__l"><kbd>3</kbd>How</span></button></li>
+    <li class="o o--estate"><button class="obj" data-go="estate" aria-keyshortcuts="4">
+      <svg viewBox="0 0 250 160" aria-hidden="true">
+        <rect x="2" y="2" width="246" height="156" rx="4" fill="#CDBFA6" stroke="#1B1613" stroke-width="2"/>
+        <rect x="14" y="12" width="222" height="104" fill="#E9DFCC" stroke="#1B1613" stroke-width="1.5"/>
+        <g class="folders" fill="#FBF6EC" stroke="#1B1613" stroke-width="1.5">
+          <path d="M22 30 H70 V22 H110 V30 H228 V48 H22 Z"/>
+          <path d="M22 52 H120 V44 H160 V52 H228 V70 H22 Z"/>
+          <path d="M22 74 H170 V66 H210 V74 H228 V92 H22 Z"/>
+          <path d="M22 96 H40 V88 H80 V96 H228 V112 H22 Z"/>
+        </g>
+        <rect x="2" y="118" width="246" height="40" rx="4" fill="#7A1F2B" stroke="#1B1613" stroke-width="2"/>
+        <rect x="88" y="124" width="74" height="22" fill="#FBF6EC" stroke="#B08A3E" stroke-width="2"/>
+        <text x="125" y="140" class="t-mono" font-size="12" fill="#1B1613" text-anchor="middle" letter-spacing="2">ESTATE</text>
+        <rect x="104" y="149" width="42" height="5" rx="2.5" fill="#B08A3E"/>
+      </svg>
+      <span class="obj__l"><kbd>4</kbd>Estate</span></button></li>
+  </ul>
+  </nav>
+  <p class="hint">Pick a document · or paste a coin to read its vitals</p>
+</main>
+
+<!-- CHROME -->
+<header class="chrome" id="chrome">
+  <a class="brand" href="#/" aria-label="HEIR home"><span class="mk" aria-hidden="true"></span><span>HEIR</span></a>
+  <nav class="nav" id="nav" aria-label="Pages">
+    <a href="#/will" data-r="will">Will</a>
+    <a href="#/vitals" data-r="vitals">Vitals</a>
+    <a href="#/how" data-r="how">How it works</a>
+    <a href="#/estate" data-r="estate">Estate</a>
+    <i class="nav__ink" id="navInk" aria-hidden="true"></i>
+  </nav>
+  <div class="chrome__r"><a class="tw" data-tw target="_blank" rel="noopener">Twitter</a><button class="wallet" id="wallet">Connect</button></div>
+</header>
+
+<!-- WILL -->
+<section class="page" data-page="will" id="page-will" aria-label="Will">
+  <div class="main">
+    <div id="shared" class="shared" hidden></div>
+    <article class="sheet">
+    <header class="sheet__head"><span>HEIR · Estate office</span><span>Last will and testament</span></header>
+    <span class="label">Will</span>
+    <h2 class="h"><span>One coin.</span><span class="d">One heir.</span></h2>
+    <ol class="flow" id="flow"><li class="on"><i>1</i>Pick the coin</li><li><i>2</i>Name the heir</li><li><i>3</i>Sign the will</li></ol>
+    <p class="lede">Paste the coin and the coin it leaves everything to. HEIR reads both live from the market and writes the terms.</p>
+
+    <form class="deed" id="willForm" autocomplete="off" novalidate>
+      <p class="deed__p">I,
+        <label class="blank"><input class="blank__in" id="caCoin" placeholder="Contract address" spellcheck="false" autocapitalize="off" inputmode="text"><span class="blank__cap">Coin (the testator)</span></label>,
+        leave everything to
+        <label class="blank"><input class="blank__in" id="caHeir" placeholder="Contract address, or leave empty for none" spellcheck="false" autocapitalize="off" inputmode="text"><span class="blank__cap">Heir (the coin that inherits)</span></label>.</p>
+      <fieldset class="circle" id="ruleSeg">
+        <legend>When is it dead? Circle one</legend>
+        <label class="opt"><input type="radio" name="rule" value="silence" checked><span data-rl="silence">72 hours without a trade</span></label>
+        <label class="opt"><input type="radio" name="rule" value="drop"><span data-rl="drop">90% under its 24h high</span></label>
+        <label class="opt"><input type="radio" name="rule" value="either"><span data-rl="either">Either one</span></label>
+      </fieldset>
+      <p class="deed__p deed__p--s">Holders claim within <span class="blank blank--fixed"><span class="blank__fix" id="cwV" aria-labelledby="cwL">7 days</span><span class="blank__cap" id="cwL">Claim window</span></span>.</p>
+      <button type="submit" class="sr" tabindex="-1">Read the terms</button>
+    </form>
+    <div class="go"><button class="btn btn--p" id="readBtn">Read the terms <span aria-hidden="true">→</span></button></div>
+    <p class="msg" id="msg" role="status" aria-live="polite"></p>
+    <div class="ph" id="ph"><b>Your terms will appear here</b>Paste a coin and an heir above, then press Read the terms.</div>
+
+    <div class="res" id="res">
+      <h3 class="sched">Schedule A · The terms</h3>
+      <div class="coins"><div class="coin card" id="coinA"></div><div class="arrow" aria-hidden="true">→</div><div class="coin card" id="coinB"></div></div>
+      <div class="terms card" id="terms"></div>
+      <div class="gate" id="gate" role="status" aria-live="polite"></div>
+      <div class="sigblock">
+        <div class="sigline"><span class="sigline__ink" id="sigInk"></span><span class="sigline__cap">Signature of the wallet</span></div>
+        <img class="sigblock__seal" id="sigSeal" src="assets/seal-256.webp" alt="" width="256" height="256" hidden>
+        <div class="act"><button class="btn btn--p" id="signBtn">Sign the will</button><span class="msg" id="sMsg" style="margin:0" role="status" aria-live="polite"></span></div>
+      </div>
+      <div class="trust"><div>Never moves your funds</div><div>You only sign a message</div><div>The will is public once filed</div></div>
+      <div id="signed"></div>
+    </div>
+    <p class="status-line" data-status>Wills are filed and verifiable. Payouts start when the payout wallet is live.</p>
+    </article>
+
+    <section class="sheet sheet--sub wills" data-rv aria-labelledby="willsH">
+      <div class="wills__bar"><h3 id="willsH">Wills signed in this browser</h3>
+        <div class="wl__b"><label class="btn btn--s" for="importFile" tabindex="0" id="importLbl">Import a will (.json)</label><input type="file" id="importFile" accept="application/json,.json" class="sr"><button class="btn btn--s" id="exportAll">Export all (.json)</button></div></div>
+      <div class="wills__list" id="willsList"></div>
+    </section>
+  </div>
+</section>
+
+<!-- VITALS -->
+<section class="page" data-page="vitals" id="page-vitals" aria-label="Vitals">
+  <div class="main">
+    <article class="sheet chart">
+    <i class="clip" aria-hidden="true"></i>
+    <header class="sheet__head"><span>HEIR · The ward</span><span>Patient chart</span></header>
+    <div class="vit">
+      <div>
+        <span class="label">Vitals</span>
+        <h2 class="h"><span>Is it still</span><span class="d">alive?</span></h2>
+        <p class="lede">Paste any Solana coin. HEIR reads its market data and tells you how close it is to the rule.</p>
+        <form class="vit__form" id="vitForm" autocomplete="off" novalidate>
+          <label class="sr" for="caVit">Contract address</label>
+          <input class="input" id="caVit" placeholder="Contract address" spellcheck="false" autocapitalize="off">
+          <button class="btn btn--p" id="vitBtn" type="submit">Read vitals</button>
+        </form>
+        <p class="msg" id="vMsg" role="status" aria-live="polite"></p>
+        <ul class="rules" id="vitRules"><li data-v="r1">72 hour silence or 90% drop</li><li>Heir named at launch</li><li>Nobody can change it</li></ul>
+      </div>
+      <div class="monitor" id="vMon" aria-hidden="true"></div>
+    </div>
+    <div class="vcard" id="vCard" aria-live="polite">
+      <div class="ph" style="margin:0"><b>No coin read yet</b>Paste a contract address and press Read vitals, or pick a patient from the ward below.</div>
+    </div>
+    </article>
+    <section class="sheet sheet--sub ward" data-rv aria-labelledby="wardH">
+      <div class="ward__head"><div><h3 class="sub-h" id="wardH">The ward</h3><p class="ward__note">Newest Solana listings on DexScreener, read live. Status from trade counts and the 24h change. Not endorsements.</p></div>
+        <button class="btn btn--s" id="wardBtn">Read the ward again</button></div>
+      <div class="ward__list" id="wardList" aria-live="polite"></div>
+    </section>
+    <section class="sheet sheet--sub reg" data-rv aria-labelledby="regH">
+      <h3 class="sub-h" id="regH">Coins with a will on file</h3>
+      <div class="reg__list" id="regList"></div>
+    </section>
+  </div>
+</section>
+
+<!-- HOW -->
+<section class="page" data-page="how" id="page-how" aria-label="How it works">
+  <div class="main">
+    <article class="sheet deedsheet">
+    <header class="sheet__head"><span>HEIR · Estate office</span><span>Deed of procedure</span></header>
+    <span class="label">How it works</span>
+    <h2 class="h"><span>Name it.</span><span class="d">Wait. Claim.</span></h2>
+    <p class="lede">One rule per coin. Written when the coin is launched. Nobody can change it after.</p>
+    <figure class="howfig card" data-rv aria-hidden="true">
+      <svg viewBox="0 0 640 160">
+        <path class="march" d="M140 78 H262"/>
+        <path class="march" d="M380 78 H502"/>
+        <g transform="translate(58 34)">
+          <path d="M0 0 H50 L64 14 V88 H0 Z" fill="#FBF6EC" stroke="#1B1613" stroke-width="2"/>
+          <g stroke="#D9CDB8" stroke-width="2"><path d="M10 26 H54 M10 38 H54 M10 50 H40"/></g>
+          <path class="sig" pathLength="1" d="M10 72 c6 -9 10 3 15 -4 s6 -6 10 1 s8 -3 13 -1" fill="none" stroke="#1B1613" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="52" cy="76" r="8" fill="#7A1F2B"/>
+        </g>
+        <g class="drop" style="--d:0s"><circle cx="300" cy="26" r="6" fill="#B08A3E" stroke="#1B1613" stroke-width="1.2"/></g>
+        <g class="drop" style="--d:.8s"><circle cx="320" cy="26" r="6" fill="#B08A3E" stroke="#1B1613" stroke-width="1.2"/></g>
+        <g class="drop" style="--d:1.6s"><circle cx="340" cy="26" r="6" fill="#B08A3E" stroke="#1B1613" stroke-width="1.2"/></g>
+        <rect x="270" y="52" width="100" height="62" rx="4" fill="#7A1F2B" stroke="#1B1613" stroke-width="2"/>
+        <rect x="300" y="58" width="40" height="6" rx="3" fill="#1B1613"/>
+        <rect x="270" y="88" width="100" height="6" fill="#5C1520"/>
+        <rect x="312" y="96" width="16" height="12" rx="2" fill="#B08A3E" stroke="#1B1613" stroke-width="1"/>
+        <g class="travel"><circle cx="384" cy="78" r="7" fill="#B08A3E" stroke="#1B1613" stroke-width="1.2"/></g>
+        <circle class="hpulse" cx="552" cy="78" r="36" fill="none" stroke="#7A1F2B" stroke-width="2"/>
+        <circle cx="552" cy="78" r="36" fill="#7A1F2B" stroke="#1B1613" stroke-width="2"/>
+        <circle cx="552" cy="78" r="27" fill="none" stroke="#B08A3E" stroke-width="2.5"/>
+        <path d="M532 78 H542 L547 66 L554 90 L560 70 L564 78 H572" fill="none" stroke="#FBF6EC" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <g class="t-disp" font-size="17" fill="#1B1613" text-anchor="middle"><text x="90" y="148">Name</text><text x="320" y="148">Wait</text><text x="552" y="148">Claim</text></g>
+      </svg>
+    </figure>
+    <ol class="steps">
+      <li class="step card" data-rv style="--i:0"><div class="step__n">Article I</div><div class="step__t">Name</div><p id="stepName">At launch the creator picks an heir, or none, and one death rule. Both are recorded in the will.</p></li>
+      <li class="step card" data-rv style="--i:1"><div class="step__n">Article II</div><div class="step__t">Wait</div><p>Every creator fee the coin earns goes into its estate. Nobody can touch the estate while the coin is alive. The creator can’t, and neither can HEIR.</p></li>
+      <li class="step card" data-rv style="--i:2"><div class="step__n">Article III</div><div class="step__t">Claim</div><p>When the rule trips, the estate buys the heir. Holders at that moment claim the heir in proportion to what they held. Claims stay open for <span data-cw>7 days</span>.</p></li>
+    </ol>
+    <div class="fees card" data-rv><h3>Where the fees go</h3><div><span>The coin’s estate</span><b>100%</b><i class="fee-bar" style="--w:1"></i></div><div><span>The creator</span><b>0%</b><i class="fee-bar" style="--w:0"></i></div><div><span>HEIR</span><b>0%</b><i class="fee-bar" style="--w:0"></i></div></div>
+    <div class="small">
+      <div data-rv style="--i:0"><b>The snapshot</b>Balances are read once, at the moment of death, so buying a dead coin afterwards earns nothing.</div>
+      <div data-rv style="--i:1"><b>The heir floor</b>An heir must have a live pair and at least <span data-floor>$20,000</span> in liquidity on the day it inherits. If it doesn’t, the estate buys and burns the coin itself.</div>
+      <div data-rv style="--i:2"><b>Unclaimed</b>Whatever isn’t claimed after <span data-cw>7 days</span> is bought into the heir and burned.</div>
+    </div>
+    <div class="risk" data-rv><div>A will is a rule, not a rescue. An heir can fall too. HEIR makes the leftovers go somewhere on purpose. It does not make them worth anything.</div></div>
+    </article>
+  </div>
+</section>
+
+<!-- ESTATE -->
+<section class="page" data-page="estate" id="page-estate" aria-label="Estate">
+  <div class="main">
+    <article class="sheet ledger">
+    <div class="ledger__l">
+    <header class="sheet__head"><span>HEIR · Estate office</span><span>Ledger</span></header>
+    <span class="label">Estate</span>
+    <h2 class="h"><span>The public log of</span><span class="d">who inherited.</span></h2>
+    <div class="seals" id="stats"></div>
+    <p class="status-line" data-status>Wills are filed and verifiable. Payouts start when the payout wallet is live.</p>
+    <div class="tabs" role="tablist" id="tabs" aria-label="Estate status">
+      <i class="tabs__ink" id="tabInk" aria-hidden="true"></i>
+      <button class="tab" role="tab" data-t="settled" aria-selected="true" aria-controls="entries">Settled</button>
+      <button class="tab" role="tab" data-t="open" aria-selected="false" aria-controls="entries" tabindex="-1">Open</button>
+      <button class="tab" role="tab" data-t="voided" aria-selected="false" aria-controls="entries" tabindex="-1">Voided</button>
+    </div>
+    </div>
+    <div class="ledger__r">
+      <div class="ledger__cols" aria-hidden="true"><span>No.</span><span>Coin → Heir</span><span>Date</span><span>Holders</span><span>SOL</span></div>
+      <div class="entries" id="entries" role="tabpanel" aria-live="polite"></div>
+    </div>
+    </article>
+  </div>
+</section>
+
+<!-- SINGLE ESTATE -->
+<section class="page" data-page="p" id="page-p" aria-label="Estate entry">
+  <div class="main"><article class="sheet"><a class="back" href="#/estate">← All estates</a><div id="oneBody"></div></article></div>
+</section>
+
+<div class="wm" id="wm" role="dialog" aria-modal="true" aria-labelledby="wmH"><div class="wm__c">
+  <button class="wm__x" id="wmClose" aria-label="Close">&times;</button>
+  <h3 id="wmH">Connect a wallet</h3><p>Pick a Solana wallet. HEIR reads your address and token balances, and asks you to sign messages. It never moves funds.</p>
+  <div class="wm__l" id="wmList"></div></div></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+window.HEIR_CONFIG = {
+  SITE_NAME: "HEIR",
+  TICKER: "$HEIR",
+  HEIR_CA: "",          // empty hides the contract line
+  X_URL: "",            // empty hides the X link and X key
+  TELEGRAM_URL: "",
+  REPO_URL: "",
+  RPC_URL: "https://api.mainnet-beta.solana.com",
+  LOG_URL: "./estates.json",
+  PAYOUTS_LIVE: false,  // false shows the status line from the copy deck
+  PAYOUT_ADDRESS: "",   // payout wallet or program; required before PAYOUTS_LIVE hides the status line
+  RULES_ONCHAIN: false, // true only once launches write the will into the coin's Meteora metadata
+  DEATH_SILENCE_HOURS: 72,
+  DEATH_DROP_PCT: 90,
+  HEIR_LIQUIDITY_FLOOR_USD: 20000,
+  CLAIM_WINDOW_DAYS: 7
+};
+</script>
+
+<script>
+/* CORE:start  Pure functions. tests/status.test.js loads this block straight from this file. */
+var HEIR_CORE = (function(){
+  var B58A = '123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz';
+  function b58encode(bytes){
+    var d = [], s = '', i, j, c;
+    for(i = 0; i < bytes.length; i++){
+      c = bytes[i];
+      for(j = 0; j < d.length; j++){ c += d[j] * 256; d[j] = c % 58; c = Math.floor(c / 58); }
+      while(c > 0){ d.push(c % 58); c = Math.floor(c / 58); }
+    }
+    for(i = 0; i < bytes.length && bytes[i] === 0; i++) s += '1';
+    for(i = d.length - 1; i >= 0; i--) s += B58A[d[i]];
+    return s;
+  }
+  function b58decode(str){
+    if(typeof str !== 'string') throw new Error('base58: not a string');
+    var b = [], i, j, c, v;
+    for(i = 0; i < str.length; i++){
+      v = B58A.indexOf(str[i]); if(v < 0) throw new Error('base58: bad character');
+      c = v;
+      for(j = 0; j < b.length; j++){ c += b[j] * 58; b[j] = c & 255; c >>= 8; }
+      while(c > 0){ b.push(c & 255); c >>= 8; }
+    }
+    for(i = 0; i < str.length && str[i] === '1'; i++) b.push(0);
+    return new Uint8Array(b.reverse());
+  }
+  /* A Solana address is base58 that decodes to exactly 32 bytes. */
+  function isCA(s){
+    if(typeof s !== 'string' || !/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(s)) return false;
+    try{ return b58decode(s).length === 32; }catch(e){ return false; }
+  }
+
+  var RULE_KEYS = ['silence', 'drop', 'either'];
+  function ruleId(rule, cfg){
+    cfg = cfg || {}; var H = cfg.DEATH_SILENCE_HOURS || 72, P = cfg.DEATH_DROP_PCT || 90;
+    if(rule === 'silence') return 'silence-' + H + 'h';
+    if(rule === 'drop') return 'drop-' + P + 'pct';
+    if(rule === 'either') return 'either-' + H + 'h-' + P + 'pct';
+    throw new Error('unknown rule');
+  }
+  function ruleFromId(id){
+    var m = /^(silence|drop|either)-/.exec(String(id || ''));
+    return m ? m[1] : null;
+  }
+  function ruleLabel(rule, cfg){
+    cfg = cfg || {}; var H = cfg.DEATH_SILENCE_HOURS || 72, P = cfg.DEATH_DROP_PCT || 90;
+    return rule === 'silence' ? H + ' hours without a trade' : rule === 'drop' ? P + '% under its 24h high' : 'Either one: ' + H + ' hours without a trade, or ' + P + '% under its 24h high';
+  }
+
+  /* The exact will message. Fingerprints and signatures are over this string. */
+  function willMessage(w){
+    return 'HEIR will v1 | coin:' + w.coin + ' | heir:' + (w.heir || 'none') + ' | rule:' + w.rule + ' | ts:' + w.ts;
+  }
+  function sha256Hex(str){
+    return crypto.subtle.digest('SHA-256', new TextEncoder().encode(str)).then(function(buf){
+      return Array.prototype.map.call(new Uint8Array(buf), function(x){ return x.toString(16).padStart(2, '0'); }).join('');
+    });
+  }
+
+  /* 24h high: hourly candles when we have them, else derived from price and the 24h change. */
+  function deriveHigh24(o){
+    var price = o.price, chg = o.chg24, hi = o.candleHigh;
+    if(isFinite(hi) && hi > 0) return { value: Math.max(hi, isFinite(price) ? price : 0), source: 'candles' };
+    if(isFinite(price) && price > 0 && isFinite(chg) && chg > -100){
+      var open = price / (1 + chg / 100);
+      return { value: Math.max(price, open), source: 'h24change' };
+    }
+    return { value: null, source: 'none' };
+  }
+
+  /* Hours since the last trade. candles: [[unixSec, o, h, l, c, vol], ...]; txns: DexScreener txns. */
+  function lastTrade(o){
+    var now = (o.now || Date.now()) / 1000, cs = o.candles, t = o.txns, h;
+    if(cs && cs.length){
+      var traded = cs.filter(function(c){ return +c[5] > 0; }).sort(function(a, b){ return b[0] - a[0]; });
+      if(traded.length){
+        h = Math.max(0, (now - (traded[0][0] + 3600)) / 3600);
+        return { ageH: h, atLeast: false, source: 'candles' };
+      }
+      var oldest = Math.min.apply(null, cs.map(function(c){ return c[0]; }));
+      return { ageH: Math.max(0, (now - oldest) / 3600), atLeast: true, source: 'candles' };
+    }
+    var n = function(k){ return t && t[k] ? (+t[k].buys || 0) + (+t[k].sells || 0) : 0; };
+    if(n('m5')) return { ageH: 0, within: 5 / 60, atLeast: false, source: 'txns' };
+    if(n('h1')) return { ageH: 0, within: 1, atLeast: false, source: 'txns' };
+    if(n('h6')) return { ageH: 1, within: 6, atLeast: false, source: 'txns' };
+    if(n('h24')) return { ageH: 6, within: 24, atLeast: false, source: 'txns' };
+    return { ageH: 24, atLeast: true, source: 'txns' };
+  }
+
+  /* Alive / Fading / Dead under a rule. Fading = past 60% of a threshold the rule uses. */
+  function vitalStatus(v, rule, cfg){
+    cfg = cfg || {}; rule = rule || 'either';
+    if(RULE_KEYS.indexOf(rule) < 0) throw new Error('unknown rule');
+    var H = cfg.DEATH_SILENCE_HOURS || 72, P = (cfg.DEATH_DROP_PCT || 90) / 100, EPS = 1e-9;
+    var age = (typeof v.ageH === 'number' && isFinite(v.ageH)) ? v.ageH : null;
+    var drop = (isFinite(v.high24) && v.high24 > 0 && isFinite(v.price) && v.price >= 0) ? Math.max(0, 1 - v.price / v.high24) : null;
+    var useS = rule !== 'drop', useD = rule !== 'silence';
+    var deadS = useS && age !== null && age >= H - EPS;
+    var deadD = useD && drop !== null && drop >= P - EPS;
+    var fadeS = useS && age !== null && age > 0.6 * H + EPS;
+    var fadeD = useD && drop !== null && drop > 0.6 * P + EPS;
+    var status = 'alive', by = null;
+    if(deadS || deadD){ status = 'dead'; by = deadS ? 'silence' : 'drop'; }
+    else if(fadeS || fadeD){ status = 'fading'; by = fadeD ? 'drop' : 'silence'; }
+    return { status: status, by: by, drop: drop, ageH: age, known: { silence: age !== null, drop: drop !== null } };
+  }
+
+  /* Heir floor: live pair, liquidity at or above the floor, not the testator itself. */
+  function heirCheck(heir, coinCA, floor){
+    if(!heir) return { ok: true, none: true };
+    if(heir.ca === coinCA) return { ok: false, code: 'same' };
+    if(!heir.found) return { ok: false, code: 'nopair' };
+    if(!(heir.liq >= floor)) return { ok: false, code: 'floor' };
+    return { ok: true };
+  }
+
+  var STATUSES = ['settled', 'open', 'voided'];
+  var str = function(x, max){ return typeof x === 'string' ? x.slice(0, max || 64) : ''; };
+  var num = function(x){ return typeof x === 'number' && isFinite(x) && x >= 0 ? x : null; };
+  function parseEstateLog(j){
+    if(!j || typeof j !== 'object' || Array.isArray(j) || !Array.isArray(j.estates)){
+      return { ok: false, estates: [], dropped: 0, error: 'The estate log is not in the expected shape.' };
+    }
+    var out = [], dropped = 0;
+    j.estates.forEach(function(e){
+      if(!e || typeof e !== 'object' || !e.coin || !isCA(e.coin.ca) || STATUSES.indexOf(e.status) < 0){ dropped++; return; }
+      if(e.heir != null && !(e.heir && isCA(e.heir.ca))){ dropped++; return; }
+      var died = e.diedAt != null ? Date.parse(e.diedAt) : NaN;
+      out.push({
+        id: str(e.id != null ? String(e.id) : e.coin.ca, 88) || e.coin.ca,
+        status: e.status,
+        coin: { ca: e.coin.ca, symbol: str(e.coin.symbol, 16) },
+        heir: e.heir ? { ca: e.heir.ca, symbol: str(e.heir.symbol, 16) } : null,
+        rule: str(e.rule, 32),
+        diedAt: isFinite(died) ? died : null,
+        holders: num(e.holders),
+        solPassed: num(e.solPassed),
+        tx: /^[1-9A-HJ-NP-Za-km-z]{64,90}$/.test(e.tx || '') ? e.tx : null,
+        fingerprint: /^[0-9a-f]{64}$/.test(e.fingerprint || '') ? e.fingerprint : null
+      });
+    });
+    return { ok: true, estates: out, dropped: dropped };
+  }
+
+  function encodeShare(o){
+    var b = new TextEncoder().encode(JSON.stringify(o)), s = '';
+    for(var i = 0; i < b.length; i++) s += String.fromCharCode(b[i]);
+    return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+  function decodeShare(s){
+    try{
+      s = String(s).replace(/-/g, '+').replace(/_/g, '/');
+      while(s.length % 4) s += '=';
+      var bin = atob(s), b = new Uint8Array(bin.length);
+      for(var i = 0; i < bin.length; i++) b[i] = bin.charCodeAt(i);
+      return JSON.parse(new TextDecoder().decode(b));
+    }catch(e){ return null; }
+  }
+
+  /* Recomputes the message from the will's fields, fingerprints it and checks the Ed25519 signature.
+     sig: true / false, or null when this runtime can't check Ed25519. */
+  function verifyWill(w){
+    var message = willMessage({ coin: w.coin && w.coin.ca, heir: w.heir && w.heir.ca, rule: w.rule, ts: w.ts });
+    var shapeOk = !!(w.coin && isCA(w.coin.ca) && (!w.heir || isCA(w.heir.ca)) && ruleFromId(w.rule) && !isNaN(Date.parse(w.ts)) && isCA(w.signer));
+    return sha256Hex(message).then(function(fp){
+      var base = { message: message, fingerprint: fp, matches: !w.message || w.message === message, shapeOk: shapeOk };
+      if(!shapeOk || !w.signature) return Object.assign(base, { sig: false });
+      var pub, sig;
+      try{ pub = b58decode(w.signer); sig = b58decode(w.signature); }catch(e){ return Object.assign(base, { sig: false }); }
+      if(sig.length !== 64) return Object.assign(base, { sig: false });
+      return crypto.subtle.importKey('raw', pub, { name: 'Ed25519' }, false, ['verify']).then(function(key){
+        return crypto.subtle.verify({ name: 'Ed25519' }, key, sig, new TextEncoder().encode(message))
+          .then(function(ok){ return Object.assign(base, { sig: ok }); }, function(){ return Object.assign(base, { sig: false }); });
+      }, function(){ return Object.assign(base, { sig: null }); });
+    });
+  }
+
+  return { b58encode: b58encode, b58decode: b58decode, isCA: isCA, ruleId: ruleId, ruleFromId: ruleFromId, ruleLabel: ruleLabel,
+    willMessage: willMessage, sha256Hex: sha256Hex, deriveHigh24: deriveHigh24, lastTrade: lastTrade, vitalStatus: vitalStatus,
+    heirCheck: heirCheck, parseEstateLog: parseEstateLog, encodeShare: encodeShare, decodeShare: decodeShare, verifyWill: verifyWill };
+})();
+/* CORE:end */
+</script>
+
+<script type="module">
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const CFG = window.HEIR_CONFIG || {};
+const C = window.HEIR_CORE;
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const short = a => a && a.length > 10 ? a.slice(0,4) + '…' + a.slice(-4) : (a || '');
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); return true; }catch(e){ return false; } }
+};
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const H_SIL = CFG.DEATH_SILENCE_HOURS || 72, P_DROP = CFG.DEATH_DROP_PCT || 90;
+const FLOOR = CFG.HEIR_LIQUIDITY_FLOOR_USD ?? 20000, CW = CFG.CLAIM_WINDOW_DAYS || 7;
+const PAYOUTS = !!(CFG.PAYOUTS_LIVE && CFG.PAYOUT_ADDRESS);
+const RECORDED = CFG.RULES_ONCHAIN ? 'written on-chain' : 'recorded in the will';
+let toastT;
+function toast(t){ const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('on'), 2800); }
+
+/* ================= SOUND (off by default) ================= */
+const Sound = (() => {
+  let ctx, on = false;
+  function ensure(){ if(!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)(); if(ctx.state === 'suspended') ctx.resume().catch(() => {}); }
+  function tone(f, d, v, type, slideTo){
+    if(!on) return; ensure();
+    const t = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = type || 'sine'; o.frequency.setValueAtTime(f, t);
+    if(slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t + d);
+    g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0001, t + d);
+    o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + d + .02);
+  }
+  function rustle(d = .22, v = .05){
+    if(!on) return; ensure();
+    const n = Math.floor(ctx.sampleRate * d), buf = ctx.createBuffer(1, n, ctx.sampleRate), ch = buf.getChannelData(0);
+    for(let i = 0; i < n; i++) ch[i] = (Math.random()*2 - 1) * (1 - i/n);
+    const s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+    f.type = 'bandpass'; f.frequency.value = 2400; f.Q.value = .7; g.gain.value = v;
+    s.buffer = buf; s.connect(f); f.connect(g); g.connect(ctx.destination); s.start();
+  }
+  return {
+    get on(){ return on; },
+    set(v){ on = v; if(v) ensure(); },
+    blip(f = 520, d = .08, v = .04){ tone(f, d, v, 'triangle'); },
+    rustle,
+    thud(){ tone(110, .28, .22, 'sine', 48); rustle(.08, .04); },
+    chime(){ tone(523, .5, .05); setTimeout(() => tone(784, .6, .05), 80); }
+  };
+})();
+$('#sound').addEventListener('click', e => {
+  e.stopPropagation();
+  const v = !Sound.on; Sound.set(v);
+  $('#sound').textContent = v ? 'Sound on' : 'Sound off';
+  $('#sound').setAttribute('aria-pressed', v);
+  if(v) Sound.chime();
+});
+
+/* ================= CONFIG-DRIVEN TEXT ================= */
+const fmtFloor = '$' + Number(FLOOR).toLocaleString('en-US');
+$$('[data-floor]').forEach(el => el.textContent = fmtFloor);
+$$('[data-cw]').forEach(el => el.textContent = CW + ' days');
+$('#cwV').textContent = CW + ' days';
+$('[data-rl="silence"]').textContent = H_SIL + ' hours without a trade';
+$('[data-rl="drop"]').textContent = P_DROP + '% under its 24h high';
+$('[data-v="r1"]').textContent = `${H_SIL} hour silence or ${P_DROP}% drop`;
+$('#stepName').textContent = CFG.RULES_ONCHAIN
+  ? 'At launch the creator picks an heir, or none, and one death rule. Both are written into the coin’s metadata on Meteora.'
+  : 'At launch the creator picks an heir, or none, and one death rule. Both are recorded in the will.';
+if(!CFG.X_URL){ $('#keyX').hidden = true; $('#keys').classList.add('nox'); }
+/* Twitter buttons: link to X_URL once it is set; until then they say so */
+$$('[data-tw]').forEach(a => {
+  if(CFG.X_URL){ a.href = CFG.X_URL; return; }
+  a.tabIndex = 0; a.setAttribute('role', 'button');
+  const soon = () => toast('Twitter link coming soon.');
+  a.addEventListener('click', soon);
+  a.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); e.stopPropagation(); soon(); } });
+});
+
+/* ================= INTRO: 7 s timeline, once per session ================= */
+let introDone = false;
+const startRoom = () => {
+  document.body.classList.add('live');
+  if(!reduced){ try{ $('#treeRunner').setAttribute('opacity', '1'); $('#treeRun').beginElement(); }catch(e){} }
+};
+(function intro(){
+  const el = $('#intro');
+  let seen = false; try{ seen = sessionStorage.getItem('heir-intro') === '1'; }catch(e){}
+  const finish = (fadeMs) => {
+    if(introDone) return; introDone = true;
+    try{ sessionStorage.setItem('heir-intro', '1'); }catch(e){}
+    el.style.transitionDuration = fadeMs + 'ms'; el.classList.add('out');
+    setTimeout(() => { el.remove(); }, fadeMs + 30);
+    startRoom();
+  };
+  if(seen){ el.remove(); introDone = true; startRoom(); return; }
+
+  const T = 7.0;
+  const sheet = $('#iSheet'), rules = $$('#iRules i'), title = $('#iTitle'), cap = $('#iCap'), bar = $('#iBar');
+  const coinA = $('#iCoinA'), grey = $('#iGrey'), pulse = $('#iPulse'), flat = $('#iFlat');
+  const line = $('#iLine'), pen = $('#iPen'), coinB = $('#iCoinB'), travel = $$('#iTravel circle');
+  const seal = $('#iSeal'), wax = $('#iWax'), ring = $('#iRing');
+  const L = line.getTotalLength(), PL = pulse.getTotalLength(), FL = flat.getTotalLength();
+  line.style.strokeDasharray = L; pulse.style.strokeDasharray = PL; flat.style.strokeDasharray = FL;
+  const LINES = [[0, ''], [1.6, 'Every coin has a last day.'], [3.4, 'Most never name who gets what’s left.'], [5.2, 'Filing the will…'], [6.4, 'Sealed.']];
+  const cl = x => x < 0 ? 0 : x > 1 ? 1 : x;
+  const seg = (t, a, b) => cl((t - a) / (b - a));
+  const eo = x => 1 - Math.pow(1 - x, 3);
+  const eio = x => x < .5 ? 4*x*x*x : 1 - Math.pow(-2*x + 2, 3)/2;
+  const bounce = x => { const n = 7.5625, d = 2.75; if(x < 1/d) return n*x*x; if(x < 2/d) return n*(x -= 1.5/d)*x + .75; if(x < 2.5/d) return n*(x -= 2.25/d)*x + .9375; return n*(x -= 2.625/d)*x + .984375; };
+  let capIdx = -1, thudDone = false;
+
+  function paint(t){
+    // 0.0–1.6 sheet slides up, unfolds from three folds, rules draw, HEIR types
+    const up = eo(seg(t, 0, .55)), f1 = eio(seg(t, .45, .85)), f2 = eio(seg(t, .85, 1.25));
+    const bottom = 66.67 - 33.33*f1 - 33.34*f2;
+    const skew = (1 - f1)*3 - f1*(1 - f2)*2;
+    sheet.style.transform = `translateY(${(1 - up)*70}vh) skewY(${skew.toFixed(2)}deg)`;
+    sheet.style.clipPath = bottom > .01 ? `inset(0 0 ${bottom.toFixed(2)}% 0)` : 'none';
+    rules.forEach((r, i) => r.style.transform = `scaleX(${eo(seg(t, 1.0 + i*.07, 1.45 + i*.07)).toFixed(3)})`);
+    title.textContent = 'HEIR'.slice(0, Math.round(seg(t, .25, 1.05)*4));
+    // captions
+    let ci = 0; LINES.forEach((l, i) => { if(t >= l[0]) ci = i; });
+    if(ci !== capIdx){ capIdx = ci; cap.textContent = LINES[ci][1]; }
+    cap.style.opacity = eo(seg(t, LINES[ci][0], LINES[ci][0] + .3));
+    cap.style.transform = `translateY(${(1 - eo(seg(t, LINES[ci][0], LINES[ci][0] + .3)))*8}px)`;
+    // 1.6–3.4 heartbeat, flatline, coin greys
+    coinA.setAttribute('opacity', eo(seg(t, 1.6, 1.9)));
+    const beat = t < 2.7 ? ((t - 1.6) % .75)/.75 : 1;
+    pulse.style.strokeDashoffset = (PL*(1 - eo(cl(beat)))).toFixed(1);
+    pulse.setAttribute('opacity', 1 - seg(t, 2.6, 2.85));
+    flat.setAttribute('opacity', seg(t, 2.6, 2.7));
+    flat.style.strokeDashoffset = (FL*(1 - eo(seg(t, 2.65, 3.0)))).toFixed(1);
+    grey.setAttribute('opacity', (eio(seg(t, 2.8, 3.3))*.85).toFixed(3));
+    // 3.4–5.2 pen draws the line to the heir, coins travel along it
+    coinB.setAttribute('opacity', eo(seg(t, 3.4, 3.8)));
+    const p = eio(seg(t, 3.45, 4.5));
+    line.style.strokeDashoffset = (L*(1 - p)).toFixed(1);
+    const pt = line.getPointAtLength(L*p);
+    pen.setAttribute('opacity', (seg(t, 3.4, 3.55) * (1 - seg(t, 4.55, 4.8))).toFixed(3));
+    pen.setAttribute('transform', `translate(${pt.x.toFixed(1)} ${pt.y.toFixed(1)})`);
+    travel.forEach((c, k) => {
+      const q = eio(seg(t, 4.3 + k*.2, 5.0 + k*.2)), pp = line.getPointAtLength(L*q);
+      c.setAttribute('cx', pp.x.toFixed(1)); c.setAttribute('cy', pp.y.toFixed(1));
+      c.setAttribute('opacity', q > 0 && q < 1 ? 1 : 0);
+    });
+    // 5.2–6.4 wax seal drops, bounces, shakes, wax spreads, ring draws
+    const d = seg(t, 5.2, 5.75), b = bounce(d);
+    const shake = t > 5.75 && t < 6.0 ? Math.sin((t - 5.75)*80) * 6 * (1 - seg(t, 5.75, 6.0)) : 0;
+    seal.style.opacity = t >= 5.2 ? 1 : 0;
+    seal.style.transform = `translate(${shake.toFixed(1)}px, ${((1 - b)*-260).toFixed(1)}px) scale(${(1.35 - .35*b).toFixed(3)}) rotate(${(-14 + 14*b).toFixed(1)}deg)`;
+    wax.style.transform = `scale(${(eo(seg(t, 5.5, 5.95))*1.14).toFixed(3)})`;
+    wax.style.clipPath = `circle(${(eo(seg(t, 5.5, 5.95))*50).toFixed(1)}% at 50% 50%)`;
+    ring.style.strokeDashoffset = (1 - eo(seg(t, 5.8, 6.25))).toFixed(3);
+    ring.setAttribute('opacity', 1 - seg(t, 6.3, 6.6));
+    if(t >= 5.62 && !thudDone){ thudDone = true; Sound.thud(); }
+    // loader
+    bar.style.width = (cl(t/T)*100).toFixed(1) + '%';
+  }
+
+  if(reduced){ paint(6.6); setTimeout(() => finish(300), 60); return; }
+  Sound.rustle();
+  const t0 = performance.now();
+  let raf = 0;
+  const tick = now => {
+    if(introDone) return;
+    const t = (now - t0)/1000;
+    if(t >= 6.55){ paint(Math.min(t, T)); finish(450); return; }
+    paint(t); raf = requestAnimationFrame(tick);
+  };
+  raf = requestAnimationFrame(tick);
+  const skip = () => { if(introDone) return; cancelAnimationFrame(raf); finish(300); };
+  $('#iSkip').addEventListener('click', skip);
+  const late = e => { if((performance.now() - t0) > 800 && e.target !== $('#iSkip')) skip(); };
+  addEventListener('keydown', late);
+  el.addEventListener('pointerdown', late);
+  setTimeout(() => $('#iSkip')?.focus({ preventScroll: true }), 50);
+})();
+
+/* ================= NETWORK (timeouts, 60 s cache, rate limits) ================= */
+const cache = new Map();
+async function getJSON(url, { ttl = 60000, timeout = 8000, init = null, what = 'The data service' } = {}){
+  const key = init ? null : url, hit = key && cache.get(key);
+  if(hit && Date.now() - hit.t < ttl) return hit.v;
+  const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), timeout);
+  let r;
+  try{ r = await fetch(url, { ...(init || {}), signal: ctl.signal }); }
+  catch(e){ throw new Error(e.name === 'AbortError' ? `${what} took longer than ${timeout/1000} seconds. Try again.` : `${what} could not be reached. Check your connection.`); }
+  finally{ clearTimeout(tm); }
+  if(r.status === 429) throw new Error(`${what} is rate limiting requests. Wait a minute and try again.`);
+  if(!r.ok) throw new Error(`${what} answered with an error (${r.status}). Try again.`);
+  let v; try{ v = await r.json(); }catch(e){ throw new Error(`${what} sent something that isn’t JSON.`); }
+  if(key) cache.set(key, { t: Date.now(), v });
+  return v;
+}
+
+/* DexScreener: best Solana pair for a mint. found:false when no pair exists. */
+async function fetchToken(ca){
+  const j = await getJSON('https://api.dexscreener.com/latest/dex/tokens/' + ca, { what: 'DexScreener' });
+  const pairs = (j.pairs || []).filter(p => p.chainId === 'solana' && p.baseToken?.address === ca);
+  if(!pairs.length) return { ca, found: false };
+  pairs.sort((a, b) => (b.liquidity?.usd || 0) - (a.liquidity?.usd || 0));
+  const p = pairs[0], price = parseFloat(p.priceUsd);
+  return { ca, found: true, price, mc: p.marketCap || p.fdv, name: p.baseToken.name, symbol: p.baseToken.symbol,
+    liq: pairs.reduce((s, x) => s + (x.liquidity?.usd || 0), 0), vol: pairs.reduce((s, x) => s + (x.volume?.h24 || 0), 0),
+    chg: p.priceChange?.h24, txns: p.txns || null, pair: p.pairAddress, dex: p.dexId, url: p.url, img: p.info?.imageUrl || '', readAt: Date.now() };
+}
+/* GeckoTerminal hourly candles for the pair: real 24h high and last-trade hour. Optional. */
+async function fetchCandles(pair){
+  if(!pair) return null;
+  try{
+    const j = await getJSON(`https://api.geckoterminal.com/api/v2/networks/solana/pools/${pair}/ohlcv/hour?aggregate=1&limit=100&currency=usd&token=base`, { what: 'GeckoTerminal' });
+    const list = j?.data?.attributes?.ohlcv_list;
+    return Array.isArray(list) && list.length ? list : null;
+  }catch(e){ return null; }
+}
+
+/* ================= ON-CHAIN READS (Solana RPC) ================= */
+const RPC = CFG.RPC_URL || 'https://api.mainnet-beta.solana.com';
+async function rpc(method, params){
+  const j = await getJSON(RPC, { what: 'Solana RPC', init: { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method, params }) } });
+  if(j.error) throw new Error(j.error.message || 'Solana RPC error.');
+  return j.result;
+}
+async function tokenSupply(mint){ const r = await rpc('getTokenSupply', [mint]); return +r.value.uiAmount || 0; }
+async function tokenBalance(owner, mint){
+  let r;
+  try{ r = await rpc('getTokenAccountsByOwner', [owner, { mint }, { encoding: 'jsonParsed' }]); }
+  catch(e){ throw new Error('Couldn’t read the balance for this coin. Try again.'); }
+  return (r.value || []).reduce((s, a) => s + (+a.account.data.parsed.info.tokenAmount.uiAmount || 0), 0);
+}
+
+/* ================= FORMAT ================= */
+const fmtUsd = n => {
+  if(!isFinite(n)) return '—';
+  const a = Math.abs(n);
+  if(a >= 1e9) return '$' + (n/1e9).toFixed(2) + 'B';
+  if(a >= 1e6) return '$' + (n/1e6).toFixed(2) + 'M';
+  if(a >= 1e3) return '$' + (n/1e3).toFixed(1) + 'K';
+  if(a >= 1) return '$' + n.toFixed(2);
+  if(a === 0) return '$0';
+  return '$' + n.toPrecision(3);
+};
+const fmtNum = n => !isFinite(n) ? '—' : n >= 1000 ? n.toLocaleString('en-US', { maximumFractionDigits: 0 }) : n >= 1 ? n.toLocaleString('en-US', { maximumFractionDigits: 4 }) : n.toPrecision(4);
+const fmtDate = ms => new Date(ms).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+const tick = s => '$' + String(s || '').replace(/^\$+/, '');
+const sym = c => c ? (c.symbol ? tick(c.symbol) : short(c.ca)) : '';
+const ageText = lt => {
+  if(lt.source === 'txns'){
+    if(lt.atLeast) return 'More than 24 hours ago';
+    return lt.within < 1 ? 'In the last 5 minutes' : `In the last ${lt.within} hours`.replace('last 1 hours', 'last hour');
+  }
+  const h = lt.ageH;
+  const s = h < 1 ? 'In the last hour' : h < 48 ? `${Math.floor(h)} hours ago` : `${Math.floor(h/24)} days ago`;
+  return lt.atLeast ? `More than ${Math.floor(h)} hours ago` : s;
+};
+
+/* ================= MOTION HELPERS ================= */
+const restart = (el, cls, ms) => {
+  if(!el || reduced) return;
+  el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls);
+  clearTimeout(el['_t' + cls]); if(ms) el['_t' + cls] = setTimeout(() => el.classList.remove(cls), ms);
+};
+const stagger = (els, max = 12) => els.forEach((e, i) => e.style.setProperty('--i', Math.min(i, max)));
+const rvObs = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => {
+  if(e.isIntersecting){ e.target.classList.add('seen'); rvObs.unobserve(e.target); }
+}), { threshold: .12 }) : null;
+function reveal(root){
+  root.querySelectorAll('[data-rv]').forEach(el => {
+    if(reduced || !rvObs){ el.classList.add('seen'); return; }
+    el.classList.remove('seen'); rvObs.observe(el);
+  });
+}
+function enterPage(r){
+  const p = $('#page-' + r);
+  stagger([...p.querySelector('.main').children].filter(c => !c.hasAttribute('data-rv')), 8);
+  p.querySelectorAll('.sheet').forEach(sh => stagger([...sh.children].filter(c => !c.hasAttribute('data-rv') && !c.classList.contains('clip')), 10));
+  restart(p, 'enter', 1800);
+  requestAnimationFrame(() => reveal(p));
+}
+function countUp(el, to, fmt = n => Math.round(n)){
+  to = +to || 0;
+  if(reduced || !to){ el.textContent = to ? fmt(to) : 0; return; }
+  const t0 = performance.now(), dur = 900;
+  const step = now => { const p = Math.min(1, (now - t0)/dur); el.textContent = fmt(to*(1 - Math.pow(1 - p, 3))); if(p < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+function placeNavInk(){
+  const a = $('#nav a.on'), ink = $('#navInk');
+  if(!a){ ink.style.opacity = 0; return; }
+  ink.style.setProperty('--x', a.offsetLeft + 'px'); ink.style.setProperty('--w', a.offsetWidth + 'px'); ink.style.opacity = 1;
+}
+function placeTabInk(){
+  const t = $('#tabs .tab[aria-selected="true"]'), ink = $('#tabInk');
+  if(!t || !t.offsetWidth) return;
+  ink.style.setProperty('--x', t.offsetLeft + 'px'); ink.style.setProperty('--w', t.offsetWidth + 'px');
+  $('#tabs').classList.add('inked');
+}
+addEventListener('resize', () => { placeNavInk(); placeTabInk(); });
+document.fonts?.ready.then(() => { placeNavInk(); placeTabInk(); });
+
+/* desk: objects land in order, and drift a little with the pointer (depth parallax) */
+$$('.o').forEach((o, i) => o.style.setProperty('--k', i));
+if(!reduced && matchMedia('(pointer: fine)').matches){
+  const deskEl = $('.room'), docEl = $('.room__doc');
+  const depth = { will: 16, vitals: 11, x: 20, how: 9, estate: 13 };
+  let mx = 0, my = 0, praf = 0;
+  const apply = () => {
+    praf = 0;
+    const wide = innerWidth > 900;
+    $$('.o').forEach(o => {
+      const d = wide ? (depth[o.querySelector('.obj').dataset.go] || 10) : 0;
+      o.style.setProperty('--px', (-mx*d).toFixed(1) + 'px'); o.style.setProperty('--py', (-my*d).toFixed(1) + 'px');
+    });
+    docEl.style.setProperty('--dx', (wide ? mx*8 : 0).toFixed(1) + 'px'); docEl.style.setProperty('--dy', (wide ? my*6 : 0).toFixed(1) + 'px');
+  };
+  deskEl.addEventListener('pointermove', e => { mx = e.clientX/innerWidth - .5; my = e.clientY/innerHeight - .5; if(!praf) praf = requestAnimationFrame(apply); });
+  deskEl.addEventListener('pointerleave', () => { mx = my = 0; if(!praf) praf = requestAnimationFrame(apply); });
+}
+
+/* ================= HASH ROUTER ================= */
+const ROUTES = ['will', 'vitals', 'how', 'estate', 'p'];
+const hashQuery = () => new URLSearchParams(location.hash.split('?')[1] || '');
+let prevRoute = null;
+function route(){
+  const r = location.hash.replace(/^#\/?/, '').split(/[?/]/)[0];
+  const on = ROUTES.includes(r);
+  document.body.dataset.route = on ? r : 'room';
+  $$('.page').forEach(p => { const a = p.dataset.page === r; p.classList.toggle('on', a); p.inert = !a; });
+  $('.room').inert = on;
+  $('#chrome').classList.toggle('on', on);
+  $$('#nav a').forEach(a => { const a2 = a.dataset.r === r || (r === 'p' && a.dataset.r === 'estate'); a.classList.toggle('on', a2); a2 ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); });
+  $$('.obj.go').forEach(o => o.classList.remove('go'));
+  const entering = on && prevRoute !== r;
+  if(entering) $('#page-' + r).scrollTop = 0;
+  prevRoute = on ? r : 'room';
+  if(r === 'will') onWillRoute();
+  if(r === 'vitals') onVitalsRoute();
+  if(r === 'estate') renderEstate();
+  if(r === 'p') renderOne();
+  if(entering) enterPage(r);
+  placeNavInk();
+  if(r === 'estate') placeTabInk();
+}
+addEventListener('hashchange', route);
+/* In-app previews and embedded frames can mishandle plain #links, so route every internal link by script. */
+document.addEventListener('click', e => {
+  const a = e.target.closest && e.target.closest('a[href^="#"]');
+  if(!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey) return;
+  const h = a.getAttribute('href'); e.preventDefault();
+  if(location.hash === h || (h === '#/' && !location.hash)){ route(); return; }
+  location.hash = h;
+  setTimeout(route, 60);
+});
+
+/* ================= DESK OBJECTS (keys) ================= */
+const room = {
+  go(r){
+    if(r === 'x'){ if(CFG.X_URL) window.open(CFG.X_URL, '_blank', 'noopener'); return; }
+    Sound.rustle();
+    const o = $(`.obj[data-go="${r}"]`);
+    if(o && !reduced){ o.classList.add('go'); setTimeout(() => { location.hash = '#/' + r; }, 160); }
+    else location.hash = '#/' + r;
+  }
+};
+const objs = () => $$('.obj').filter(o => !o.closest('[hidden]'));
+$$('.obj').forEach(o => {
+  o.addEventListener('click', () => room.go(o.dataset.go));
+  o.addEventListener('pointerenter', () => Sound.blip(380 + Math.random()*120));
+});
+let sel = -1;
+addEventListener('keydown', e => {
+  if(!introDone) return;
+  const tag = (e.target.tagName || '').toLowerCase();
+  if(tag === 'input' || tag === 'textarea'){ if(e.key === 'Escape') e.target.blur(); return; }
+  if(e.key === 'Escape'){ if($('#wm').classList.contains('on')){ closeWalletModal(); return; } location.hash = '#/'; return; }
+  if(document.body.dataset.route !== 'room' || e.metaKey || e.ctrlKey || e.altKey) return;
+  const list = objs();
+  if(['ArrowDown', 'ArrowRight', 'ArrowUp', 'ArrowLeft'].includes(e.key)){
+    e.preventDefault();
+    sel = (e.key === 'ArrowDown' || e.key === 'ArrowRight') ? (sel + 1) % list.length : (sel < 1 ? list.length - 1 : sel - 1);
+    list[sel].focus();
+  } else if(/^[1-5]$/.test(e.key)){
+    const o = $$('.obj').find(x => x.getAttribute('aria-keyshortcuts') === e.key);
+    if(o && !o.closest('[hidden]')) room.go(o.dataset.go);
+  }
+});
+/* paste a coin anywhere on the desk to read its vitals */
+document.addEventListener('paste', e => {
+  if(document.body.dataset.route !== 'room') return;
+  const tag = (e.target.tagName || '').toLowerCase(); if(tag === 'input' || tag === 'textarea') return;
+  const t = (e.clipboardData?.getData('text') || '').trim();
+  if(C.isCA(t)){ e.preventDefault(); location.hash = '#/vitals?ca=' + t; }
+  else if(t) toast('Couldn’t read that coin. Check the address.');
+});
+
+/* ================= WALLET (Phantom, Solflare, Backpack, Coinbase, Trust) ================= */
+const WALLETS = [
+  { id: 'phantom',  name: 'Phantom',  col: '#ab9ff2', url: 'https://phantom.app/download',  get: () => window.phantom?.solana?.isPhantom ? window.phantom.solana : (window.solana?.isPhantom ? window.solana : null) },
+  { id: 'solflare', name: 'Solflare', col: '#fc9b1a', url: 'https://solflare.com/download', get: () => window.solflare?.isSolflare ? window.solflare : null },
+  { id: 'backpack', name: 'Backpack', col: '#e33e3f', url: 'https://backpack.app/downloads', get: () => window.backpack?.isBackpack ? window.backpack : (window.xnft?.solana || null) },
+  { id: 'coinbase', name: 'Coinbase Wallet', col: '#3b6cf6', url: 'https://www.coinbase.com/wallet/downloads', get: () => window.coinbaseSolana || null },
+  { id: 'trust',    name: 'Trust Wallet', col: '#2e8ef7', url: 'https://trustwallet.com/download', get: () => window.trustwallet?.solana || null }
+];
+let wallet = store.get('heir-wallet', null);   // { addr, id }
+let wProv = null;
+const walletDef = id => WALLETS.find(w => w.id === id);
+function paintWallet(){
+  const b = $('#wallet');
+  b.textContent = wallet ? short(wallet.addr) : 'Connect';
+  b.classList.toggle('on', !!wallet);
+  b.setAttribute('aria-label', wallet ? `Wallet ${wallet.addr}. Press to disconnect.` : 'Connect a wallet');
+}
+function bindProvider(prov){
+  if(prov.__heirBound) return; prov.__heirBound = true;
+  prov.on?.('accountChanged', pk => {
+    if(pk){ wallet = { ...wallet, addr: pk.toString() }; store.set('heir-wallet', wallet); }
+    else { wallet = null; store.set('heir-wallet', null); }
+    paintWallet();
+  });
+  prov.on?.('disconnect', () => { wallet = null; store.set('heir-wallet', null); paintWallet(); });
+}
+async function connectWith(def){
+  const prov = def.get();
+  if(!prov){ window.open(def.url, '_blank', 'noopener'); toast(`${def.name} isn’t installed. Opening its download page.`); return null; }
+  try{
+    const r = await prov.connect();
+    const pk = r?.publicKey || prov.publicKey;
+    if(!pk) throw new Error('no key');
+    wallet = { addr: pk.toString(), id: def.id }; wProv = prov; bindProvider(prov);
+    store.set('heir-wallet', wallet); paintWallet(); closeWalletModal(); toast('Wallet connected');
+    return wallet;
+  }catch(e){ toast(e?.code === 4001 || /reject|denied|cancel/i.test(e?.message || '') ? 'Connection cancelled.' : `Couldn’t connect ${def.name}.`); return null; }
+}
+let wmResolve = null, wmReturn = null;
+function closeWalletModal(){ $('#wm').classList.remove('on'); if(wmResolve){ wmResolve(wallet); wmResolve = null; } wmReturn?.focus?.(); }
+function openWalletModal(){
+  const list = $('#wmList');
+  list.innerHTML = WALLETS.map((w, i) => {
+    const on = !!w.get();
+    return `<button class="wm__b" data-w="${w.id}" style="--i:${i}"><i style="background:${w.col}"></i><span>${w.name}</span><em>${on ? 'Detected' : 'Install'}</em></button>`;
+  }).join('');
+  wmReturn = document.activeElement;
+  $('#wm').classList.add('on');
+  setTimeout(() => list.querySelector('button')?.focus(), 30);
+  return new Promise(res => { wmResolve = res; });
+}
+$('#wmList').addEventListener('click', e => { const b = e.target.closest('[data-w]'); if(b) connectWith(walletDef(b.dataset.w)); });
+$('#wmClose').addEventListener('click', closeWalletModal);
+$('#wm').addEventListener('click', e => { if(e.target.id === 'wm') closeWalletModal(); });
+$('#wm').addEventListener('keydown', e => {
+  if(e.key !== 'Tab') return;
+  const f = $$('#wm button'); const first = f[0], last = f[f.length - 1];
+  if(e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+  else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+});
+async function connect(){ if(wallet && wProv) return wallet; return openWalletModal(); }
+async function activeProvider(){
+  if(wProv) return wProv;
+  const def = wallet && walletDef(wallet.id); const prov = def?.get();
+  if(prov){ try{ await prov.connect({ onlyIfTrusted: true }); }catch(e){} wProv = prov; bindProvider(prov); }
+  return wProv;
+}
+async function signAction(text){
+  const prov = await activeProvider();
+  if(!prov?.signMessage) throw new Error('This wallet can’t sign messages.');
+  const r = await prov.signMessage(new TextEncoder().encode(text), 'utf8');
+  return r;
+}
+$('#wallet').addEventListener('click', async () => {
+  if(wallet){
+    try{ const pr = await activeProvider(); await pr?.disconnect?.(); }catch(e){}
+    wallet = null; wProv = null; store.set('heir-wallet', null); paintWallet(); toast('Disconnected.'); return;
+  }
+  openWalletModal();
+});
+/* restore an earlier session quietly (only if the wallet already trusts this site) */
+addEventListener('load', async () => {
+  if(!wallet){ paintWallet(); return; }
+  const def = walletDef(wallet.id); const prov = def?.get();
+  if(!prov){ wallet = null; store.set('heir-wallet', null); paintWallet(); return; }
+  try{ const r = await prov.connect({ onlyIfTrusted: true }); wallet = { addr: (r?.publicKey || prov.publicKey).toString(), id: def.id }; wProv = prov; bindProvider(prov); }
+  catch(e){ wallet = null; store.set('heir-wallet', null); }
+  paintWallet();
+});
+paintWallet();
+
+/* ================= WILL ================= */
+let terms = null;           // { coin, heir, check }
+let lastSigned = null;
+const ruleKey = () => $('input[name="rule"]:checked')?.value || 'silence';
+const setRule = k => { const r = $(`input[name="rule"][value="${k}"]`); if(r) r.checked = true; };
+function setFlow(n){ $$('#flow li').forEach((li, i) => { li.classList.toggle('done', i + 1 < n); li.classList.toggle('on', i + 1 === n); }); }
+const reasonText = code => code === 'same' ? 'same coin as the testator' : code === 'nopair' ? 'no live pair found' : `liquidity under ${fmtFloor}`;
+
+function coinCard(c, role){
+  const roleL = role === 'heir' ? 'Heir' : 'Testator';
+  if(!c) return `<span class="coin__role">${roleL}</span><div class="coin--none" style="margin-top:12px"><b>None named</b><span>The estate buys and burns the coin itself.</span></div>`;
+  if(!c.found) return `<span class="coin__role">${roleL}</span><div class="coin--none" style="margin-top:12px"><b>${esc(short(c.ca))}</b><span>No live pair found on DexScreener.</span></div>`;
+  const img = c.img && /^https:\/\//.test(c.img) ? `style="background-image:url('${esc(c.img)}')"` : '';
+  return `<span class="coin__role">${roleL}</span>
+    <div class="coin__top"><div class="coin__img" ${img}>${img ? '' : esc((c.symbol || '?')[0])}</div>
+    <div style="min-width:0"><div class="coin__name">${esc(c.name)}</div><div class="coin__tick">${esc(tick(c.symbol))} · ${esc(short(c.ca))}</div></div></div>
+    <div class="kv"><span>Price</span><b>${fmtUsd(c.price)}</b></div>
+    <div class="kv"><span>Market cap</span><b>${fmtUsd(c.mc)}</b></div>
+    <div class="kv"><span>Liquidity</span><b>${fmtUsd(c.liq)}</b></div>
+    <div class="kv"><span>Supply</span><b data-supply="${esc(c.ca)}">${c.supply != null ? fmtNum(c.supply) : '…'}</b></div>`;
+}
+function paintTerms(){
+  if(!terms) return;
+  const { coin, heir, check } = terms, rk = ruleKey();
+  $('#coinA').innerHTML = coinCard(coin, 'coin');
+  $('#coinB').innerHTML = coinCard(heir, 'heir');
+  const burn = 'The estate buys and burns the coin itself';
+  const heirTxt = heir ? `${esc(sym(heir))} <code>${esc(heir.ca)}</code>` : 'None named';
+  $('#terms').innerHTML = `
+    <div class="terms__r"><span>Death rule</span><b>${esc(C.ruleLabel(rk, CFG))} <span class="mono" style="color:var(--soft)">· ${RECORDED}</span></b></div>
+    <div class="terms__r"><span>Heir</span><b>${heirTxt}</b></div>
+    <div class="terms__r"><span>Heir liquidity today</span><b>${heir ? (heir.found ? fmtUsd(heir.liq) : 'No live pair') : '—'}</b></div>
+    <div class="terms__r"><span>Estate pays to</span><b>${heir ? `${esc(sym(coin))} holders at the moment of death, paid in ${esc(sym(heir))}` : burn}</b></div>
+    <div class="terms__r"><span>Claim window</span><b>${CW} days</b></div>
+    <div class="terms__r"><span>If no heir is named</span><b>${burn}</b></div>`;
+  const g = $('#gate');
+  if(!heir){ g.className = 'gate'; g.innerHTML = '<span>No heir named. The estate buys and burns the coin itself.</span>'; }
+  else if(check.ok){ g.className = 'gate'; g.innerHTML = '<span>This heir qualifies: live pair, liquidity above the floor.</span>'; }
+  else { g.className = 'gate bad'; g.innerHTML = `<span>This heir doesn’t qualify: ${esc(reasonText(check.code))}.</span>`; }
+  $('#signBtn').disabled = !check.ok;
+  stagger($$('#terms .terms__r'));
+  $('#res').classList.add('on'); $('#ph').style.display = 'none';
+  setFlow(3);
+}
+$$('input[name="rule"]').forEach(r => r.addEventListener('change', () => {
+  if(!terms) return;
+  $('#signed').innerHTML = ''; resetSig(); $('#res').classList.remove('deal'); paintTerms();
+  restart($('#terms .terms__r'), 'flash', 1200); Sound.blip(460);
+}));
+async function readTerms(){
+  const a = $('#caCoin').value.trim(), b = $('#caHeir').value.trim();
+  const m = $('#msg'); m.className = 'msg'; $('#sMsg').textContent = '';
+  if(!C.isCA(a)){ m.className = 'msg err'; m.textContent = 'The coin address isn’t a valid Solana address.'; $('#caCoin').focus(); return; }
+  if(b && !C.isCA(b)){ m.className = 'msg err'; m.textContent = 'The heir address isn’t a valid Solana address. Leave it empty for none.'; $('#caHeir').focus(); return; }
+  m.className = 'msg busy'; m.textContent = 'Reading both coins from DexScreener'; $('#readBtn').disabled = true; $('#signed').innerHTML = ''; resetSig();
+  setFlow(b ? 2 : 1);
+  try{
+    const [coin, heir] = await Promise.all([fetchToken(a), b && b !== a ? fetchToken(b) : Promise.resolve(b ? { ca: b, found: true, same: true } : null)]);
+    if(!coin.found){ m.className = 'msg err'; m.textContent = 'Couldn’t read that coin. Check the address.'; toast('Couldn’t read that coin. Check the address.'); return; }
+    const check = C.heirCheck(heir, a, FLOOR);
+    terms = { coin, heir: heir && heir.same ? { ...coin } : heir, check };
+    paintTerms();
+    restart($('#res'), 'deal', 1800);
+    m.className = 'msg ok'; m.textContent = 'Read live just now.';
+    if(!check.ok) toast('Heir doesn’t qualify.'); else Sound.chime();
+    // supply from RPC, never blocks
+    [terms.coin, terms.heir].filter(c => c && c.found).forEach(c => tokenSupply(c.ca).then(s => {
+      c.supply = s; $$(`[data-supply="${c.ca}"]`).forEach(el => el.textContent = fmtNum(s));
+    }).catch(() => { c.supply = null; $$(`[data-supply="${c.ca}"]`).forEach(el => { el.textContent = 'RPC unavailable'; }); }));
+  }catch(err){ m.className = 'msg err'; m.textContent = err.message; toast('Couldn’t read that coin. Check the address.'); }
+  finally{ $('#readBtn').disabled = false; }
+}
+$('#readBtn').addEventListener('click', readTerms);
+$('#willForm').addEventListener('submit', e => { e.preventDefault(); readTerms(); });
+
+const compactWill = w => ({ c: w.coin.ca, cs: w.coin.symbol || '', h: w.heir?.ca || '', hs: w.heir?.symbol || '', r: w.rule, t: w.ts, a: w.signer, s: w.signature });
+const expandWill = o => o && typeof o === 'object' ? ({ v: 1, coin: { ca: o.c, symbol: o.cs || '' }, heir: o.h ? { ca: o.h, symbol: o.hs || '' } : null, rule: o.r, ts: o.t, signer: o.a, signature: o.s }) : null;
+const shareLink = w => location.href.split('#')[0] + '#/will?w=' + C.encodeShare(compactWill(w));
+const willFile = w => ({ v: 1, kind: 'HEIR will', message: C.willMessage({ coin: w.coin.ca, heir: w.heir?.ca, rule: w.rule, ts: w.ts }), coin: w.coin, heir: w.heir, rule: w.rule, ruleText: C.ruleLabel(C.ruleFromId(w.rule), CFG), ts: w.ts, signer: w.signer, signature: w.signature, signatureEncoding: 'base58', fingerprint: w.fingerprint, signerBalance: w.signerBalance ?? null, note: 'A signature proves the wallet approved these terms. It does not prove who holds the wallet.' });
+function download(name, data, type){
+  const blob = data instanceof Blob ? data : new Blob([data], { type: type || 'application/json' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+const fileName = (w, ext) => `heir-will-${(w.coin.symbol || w.coin.ca.slice(0, 6)).replace(/[^\w-]/g, '')}-${(w.fingerprint || '').slice(0, 12)}.${ext}`;
+async function copy(text){ try{ await navigator.clipboard.writeText(text); toast('Link copied'); }catch(e){ prompt('Copy this link', text); } }
+
+/* Share card, 1200×630 */
+let sealImg = null;
+const loadSeal = () => sealImg || (sealImg = new Promise(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = 'assets/seal-512.webp'; }));
+function wrap(x, text, maxW){
+  const words = text.split(' '), lines = []; let cur = '';
+  words.forEach(w => { const t = cur ? cur + ' ' + w : w; if(x.measureText(t).width > maxW && cur){ lines.push(cur); cur = w; } else cur = t; });
+  if(cur) lines.push(cur); return lines;
+}
+async function shareCard(w){
+  try{ await Promise.all([document.fonts.load('700 60px Fraunces'), document.fonts.load('400 24px Inter'), document.fonts.load('500 20px "DM Mono"')]); }catch(e){}
+  const img = await loadSeal();
+  const cv = document.createElement('canvas'); cv.width = 1200; cv.height = 630;
+  const x = cv.getContext('2d');
+  x.fillStyle = '#F3EBDD'; x.fillRect(0, 0, 1200, 630);
+  x.fillStyle = '#FBF6EC'; x.fillRect(40, 40, 1120, 550);
+  x.strokeStyle = '#1B1613'; x.lineWidth = 2; x.strokeRect(40, 40, 1120, 550);
+  x.strokeStyle = '#D9CDB8'; x.lineWidth = 1;
+  for(let y = 200; y < 560; y += 44){ x.beginPath(); x.moveTo(80, y + .5); x.lineTo(1120, y + .5); x.stroke(); }
+  x.fillStyle = '#7A1F2B'; x.font = '500 22px "DM Mono", monospace';
+  x.fillText('L A S T   W I L L', 80, 112);
+  const body = w.heir ? `${sym(w.coin)} leaves everything to ${sym(w.heir)}.` : `${sym(w.coin)} names no heir. Its estate buys and burns it.`;
+  x.fillStyle = '#1B1613'; x.font = '700 64px Fraunces, Georgia, serif';
+  wrap(x, body, 780).slice(0, 3).forEach((l, i) => x.fillText(l, 80, 210 + i*76));
+  x.fillStyle = '#574B42'; x.font = '400 26px Inter, system-ui, sans-serif';
+  const rk = C.ruleFromId(w.rule);
+  const ruleTxt = rk === 'either' ? `${H_SIL} hours without a trade, or ${P_DROP}% under its 24h high` : C.ruleLabel(rk, CFG);
+  wrap(x, `Death rule: ${ruleTxt}. Fingerprint ${(w.fingerprint || '').slice(0, 12)}.`, 720).slice(0, 2).forEach((l, i) => x.fillText(l, 80, 470 + i*34));
+  x.fillStyle = '#1B1613'; x.font = '500 22px "DM Mono", monospace';
+  x.fillText(`HEIR · ${location.href.split('#')[0].replace(/^https?:\/\//, '').replace(/\/$/, '').replace(/index\.html$/, '')}`, 80, 556);
+  if(img){ x.save(); x.translate(1000, 400); x.rotate(-.12); x.shadowColor = 'rgba(27,22,19,.3)'; x.shadowBlur = 14; x.shadowOffsetY = 6; x.drawImage(img, -150, -150, 300, 300); x.restore(); }
+  return new Promise(res => cv.toBlob(res, 'image/png'));
+}
+
+function signedHtml(w, v, opts = {}){
+  const fp12 = (v.fingerprint || '').slice(0, 12);
+  const ok = v.matches && v.sig === true;
+  const stamp = ok ? '<span class="stamp">Sealed</span>' : v.sig === null ? '<span class="stamp stamp--fading">Unchecked</span>' : '<span class="stamp stamp--dead">Invalid</span>';
+  const head = opts.title || 'Will signed.';
+  const sigLine = ok ? '' : v.sig === null
+    ? '<p><b>This browser can’t check Ed25519 signatures.</b> The fingerprint below is still exact; check the signature in a current Chrome, Firefox or Safari.</p>'
+    : '<p><b>The signature doesn’t match these terms.</b> Treat this will as void.</p>';
+  return `<div class="signed card">${stamp}${ok ? '<img class="signed__seal" src="assets/seal-256.webp" alt="" width="256" height="256">' : ''}
+    <h3>${esc(head)}</h3>
+    ${opts.lead ? `<p>${opts.lead}</p>` : ''}
+    <p>Fingerprint <span class="fp">${esc(fp12)}</span>. This proves the wallet approved these terms. It does not prove who holds the wallet.</p>
+    ${sigLine}
+    <div class="terms" style="margin-top:14px;padding:0;border:0;box-shadow:none;background:none">
+      <div class="terms__r"><span>Coin</span><b>${esc(sym(w.coin))} <code>${esc(w.coin.ca)}</code></b></div>
+      <div class="terms__r"><span>Heir</span><b>${w.heir ? `${esc(sym(w.heir))} <code>${esc(w.heir.ca)}</code>` : 'None named'}</b></div>
+      <div class="terms__r"><span>Death rule</span><b>${esc(C.ruleLabel(C.ruleFromId(w.rule), CFG))} · ${RECORDED}</b></div>
+      <div class="terms__r"><span>Signed by</span><b><code>${esc(w.signer)}</code></b></div>
+      <div class="terms__r"><span>Signed at</span><b><code>${esc(w.ts)}</code></b></div>
+    </div>
+    <div class="btns">
+      <button class="btn btn--s" data-act="json">Download will (.json)</button>
+      <button class="btn btn--s" data-act="link">Copy share link</button>
+      <button class="btn btn--s" data-act="card">Download share card (.png)</button>
+      ${opts.save ? '<button class="btn btn--s btn--p" data-act="save">Save in this browser</button>' : ''}
+    </div>
+    <details><summary>Exact message and full fingerprint</summary><pre>${esc(v.message)}\n\nSHA-256 ${esc(v.fingerprint)}\nSignature (base58) ${esc(w.signature || '')}</pre></details>
+  </div>`;
+}
+function bindSigned(root, w){
+  root.querySelectorAll('[data-act]').forEach(b => b.addEventListener('click', async () => {
+    const a = b.dataset.act;
+    if(a === 'json') download(fileName(w, 'json'), JSON.stringify(willFile(w), null, 2));
+    if(a === 'link') copy(shareLink(w));
+    if(a === 'card'){ b.disabled = true; const blob = await shareCard(w); b.disabled = false; if(blob) download(fileName(w, 'png'), blob, 'image/png'); }
+    if(a === 'save'){ saveWill(w); b.remove(); }
+  }));
+}
+
+const loadWills = () => { const v = store.get('heir-wills', []); return Array.isArray(v) ? v.filter(w => w && w.coin && C.isCA(w.coin.ca)) : []; };
+function saveWill(w, quiet){
+  const all = loadWills().filter(x => x.signature !== w.signature);
+  all.unshift(w);
+  const ok = store.set('heir-wills', all);
+  if(!ok) toast('This browser won’t let HEIR save. Download the .json instead.'); else if(!quiet) toast('Saved in this browser');
+  renderWills();
+  return ok;
+}
+let signing = false;
+$('#signBtn').addEventListener('click', async () => {
+  const m = $('#sMsg'); m.className = 'msg'; m.style.margin = '0';
+  if(signing) return;
+  if(!terms || !terms.check.ok){ toast('Heir doesn’t qualify.'); return; }
+  signing = true; $('#signBtn').disabled = true;
+  if(!wallet || !wProv){ const w = await connect(); if(!w){ signing = false; $('#signBtn').disabled = false; return; } }
+  const { coin, heir } = terms, rule = C.ruleId(ruleKey(), CFG), ts = new Date().toISOString();
+  const message = C.willMessage({ coin: coin.ca, heir: heir?.ca, rule, ts });
+  m.className = 'msg busy'; m.textContent = 'Approve the message in your wallet';
+  try{
+    const r = await signAction(message);
+    const raw = r?.signature || r;
+    const sigBytes = raw instanceof Uint8Array ? raw : new Uint8Array(raw);
+    const w = { v: 1, coin: { ca: coin.ca, symbol: coin.symbol, name: coin.name }, heir: heir ? { ca: heir.ca, symbol: heir.symbol, name: heir.name } : null,
+      rule, ts, signer: wallet.addr, signature: C.b58encode(sigBytes) };
+    const v = await C.verifyWill(w);
+    w.fingerprint = v.fingerprint;
+    lastSigned = w;
+    saveWill(w, true);
+    $('#signed').innerHTML = signedHtml(w, v, { lead: 'Saved in this browser. Download the .json to keep your own copy.' });
+    restart($('#signed .signed'), 'fresh');
+    $('#sigInk').textContent = short(wallet.addr); restart($('#sigInk'), 'on');
+    $('#sigSeal').hidden = false; restart($('#sigSeal'), 'drop');
+    if(!reduced) setTimeout(() => Sound.thud(), 700);
+    if(!reduced) $('#signed .signed').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    bindSigned($('#signed'), w);
+    m.className = 'msg'; m.textContent = '';
+    setFlow(4); Sound.chime(); toast('Will signed');
+    tokenBalance(wallet.addr, coin.ca).then(bal => { w.signerBalance = bal; saveWill(w, true); }).catch(() => {});
+  }catch(err){
+    m.className = 'msg err';
+    m.textContent = err?.code === 4001 || /reject|denied|cancel/i.test(err?.message || '') ? 'Signature cancelled.' : (err.message || 'Something went wrong. Try again.');
+    if(/sign messages/.test(err?.message || '')) toast('This wallet can’t sign messages.');
+  }finally{ signing = false; $('#signBtn').disabled = !(terms && terms.check.ok); }
+});
+
+function renderWills(){
+  const list = loadWills();
+  $('#willsList').innerHTML = list.length ? list.map((w, i) => `<div class="wl card">
+      <div style="min-width:0"><div class="wl__t">${esc(sym(w.coin))} → ${w.heir ? esc(sym(w.heir)) : 'no heir'}</div>
+      <div class="wl__m">${esc(C.ruleLabel(C.ruleFromId(w.rule), CFG))} · ${esc(fmtDate(Date.parse(w.ts)))} · ${esc((w.fingerprint || '').slice(0, 12))}</div></div>
+      <div class="wl__b"><button class="btn btn--s" data-i="${i}" data-a="open">Open</button><button class="btn btn--s" data-i="${i}" data-a="json">.json</button><button class="btn btn--s" data-i="${i}" data-a="link">Copy link</button><button class="btn btn--s" data-i="${i}" data-a="del" aria-label="Remove this will from this browser">Remove</button></div></div>`).join('')
+    : '<div class="empty"><b>None yet</b>Wills you sign here are kept in this browser only. Download the .json to keep a copy.</div>';
+}
+$('#willsList').addEventListener('click', async e => {
+  const b = e.target.closest('[data-a]'); if(!b) return;
+  const list = loadWills(), w = list[+b.dataset.i]; if(!w) return;
+  if(b.dataset.a === 'json') download(fileName(w, 'json'), JSON.stringify(willFile(w), null, 2));
+  if(b.dataset.a === 'link') copy(shareLink(w));
+  if(b.dataset.a === 'del'){ list.splice(+b.dataset.i, 1); store.set('heir-wills', list); renderWills(); }
+  if(b.dataset.a === 'open'){ location.hash = '#/will?w=' + C.encodeShare(compactWill(w)); }
+});
+$('#exportAll').addEventListener('click', () => {
+  const list = loadWills();
+  if(!list.length){ toast('No wills in this browser yet.'); return; }
+  download('heir-wills.json', JSON.stringify({ v: 1, kind: 'HEIR wills', wills: list.map(willFile) }, null, 2));
+});
+$('#importLbl').addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); $('#importFile').click(); } });
+$('#importFile').addEventListener('change', async e => {
+  const f = e.target.files?.[0]; e.target.value = ''; if(!f) return;
+  let j; try{ j = JSON.parse(await f.text()); }catch(err){ toast('That file isn’t valid JSON.'); return; }
+  const arr = Array.isArray(j) ? j : Array.isArray(j?.wills) ? j.wills : [j];
+  let good = 0, bad = 0;
+  for(const raw of arr){
+    const w = raw && raw.coin ? { v: 1, coin: raw.coin, heir: raw.heir || null, rule: raw.rule, ts: raw.ts, signer: raw.signer, signature: raw.signature } : null;
+    if(!w){ bad++; continue; }
+    const v = await C.verifyWill({ ...w, message: raw.message });
+    if(v.matches && v.shapeOk && v.sig !== false){ w.fingerprint = v.fingerprint; const all = loadWills().filter(x => x.signature !== w.signature); all.unshift(w); store.set('heir-wills', all); good++; }
+    else bad++;
+  }
+  renderWills();
+  toast(good ? `Imported ${good} will${good > 1 ? 's' : ''}${bad ? `, skipped ${bad} that didn’t verify` : ''}.` : 'Nothing imported. The file’s wills didn’t verify.');
+});
+
+async function onWillRoute(){
+  const q = hashQuery();
+  const box = $('#shared');
+  if(q.get('w')){
+    const w = expandWill(C.decodeShare(q.get('w')));
+    if(!w || !w.coin || !C.isCA(w.coin.ca)){ box.hidden = false; box.innerHTML = '<div class="empty"><b>This share link is broken</b>Ask the sender for the .json file instead.</div>'; return; }
+    const v = await C.verifyWill(w); w.fingerprint = v.fingerprint;
+    const saved = loadWills().some(x => x.signature === w.signature);
+    box.hidden = false;
+    box.innerHTML = signedHtml(w, v, { title: 'A will on file.', lead: saved ? 'This will is saved in this browser. HEIR checked it again just now.' : 'Someone shared this will with you. HEIR checked it in your browser.', save: !saved && v.sig !== false && v.matches });
+    bindSigned(box, w);
+    restart(box.querySelector('.signed'), 'fresh');
+    $('#page-will').scrollTop = 0;
+    return;
+  }
+  box.hidden = true; box.innerHTML = '';
+  if(q.get('coin') && C.isCA(q.get('coin'))) $('#caCoin').value = q.get('coin');
+  if(q.get('heir') && C.isCA(q.get('heir'))) $('#caHeir').value = q.get('heir');
+  if(q.get('rule') && ['silence', 'drop', 'either'].includes(q.get('rule'))) setRule(q.get('rule'));
+}
+
+/* ================= VITALS ================= */
+const STAMP = { alive: 'Alive', fading: 'Fading', dead: 'Dead' };
+/* a monitor strip that matches the status: steady beat, weak slow beat, or flatline */
+function ekgHtml(status, seed = 0){
+  const o = (seed * 37) % 60, a = seed ? 18 + (seed * 7) % 6 : 22;
+  const beat = (x, h) => `H${x} L${x + 10} ${30 - h} L${x + 22} ${30 + h} L${x + 32} ${30 - h*.6} L${x + 40} 30`;
+  const d = status === 'dead' || status === 'idle' ? 'M0 30 H400'
+    : status === 'fading' ? `M0 30 ${beat(90 + o, 9)} ${beat(250 + o/2, 6)} H400`
+    : `M0 30 ${beat(30 + o, a)} ${beat(150 + o, a)} ${beat(270 + o, a)} H400`;
+  const ns = 'vector-effect="non-scaling-stroke"';
+  return `<svg class="vekg vekg--${status}" viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true">
+    <path class="grid" ${ns} d="M0 15 H400 M0 30 H400 M0 45 H400 M80 0 V60 M160 0 V60 M240 0 V60 M320 0 V60"/>
+    <path class="base" ${ns} d="${d}"/><path class="beam" ${ns} pathLength="1" d="${d}" style="animation-delay:-${((seed * .43) % 1.5).toFixed(2)}s"/>
+    ${status === 'dead' ? '<circle class="dot" cx="392" cy="30" r="4"/>' : ''}</svg>`;
+}
+
+function resetSig(){ $('#sigInk').textContent = ''; $('#sigInk').classList.remove('on'); $('#sigSeal').hidden = true; }
+const pctTxt = c => isFinite(c) ? (c >= 0 ? '+' : '−') + Math.abs(c).toFixed(1) + '%' : '—';
+
+/* the big monitor on the chart */
+function paintMonitor(d){
+  const mon = $('#vMon');
+  const cell = (k, v) => `<div><small>${k}</small><b>${v}</b></div>`;
+  if(!d){
+    mon.className = 'monitor';
+    mon.innerHTML = `<div class="mon__top"><span>HEIR ward monitor</span><span>No patient</span></div><div class="mon__name">Waiting for a coin</div>${ekgHtml('idle')}
+      <div class="mon__read">${cell('PRICE', '—')}${cell('VS 24H HIGH', '—')}${cell('LAST TRADE', '—')}${cell('LIQUIDITY', '—')}</div>`;
+    return;
+  }
+  const { t, s, lt } = d;
+  mon.className = 'monitor monitor--' + s.status;
+  mon.innerHTML = `<div class="mon__top"><span>HEIR ward monitor</span><span class="mon__live">Live</span></div><div class="mon__name">${esc(tick(t.symbol))} · ${esc(t.name)}</div>${ekgHtml(s.status)}
+    <div class="mon__read">${cell('PRICE', fmtUsd(t.price))}${cell('VS 24H HIGH', s.drop !== null ? (s.drop < .0005 ? 'AT HIGH' : '−' + (s.drop*100).toFixed(1) + '%') : '—')}${cell('LAST TRADE', esc(ageText(lt)))}${cell('LIQUIDITY', t.liq ? fmtUsd(t.liq) : '—')}</div>`;
+}
+
+/* the ward: newest Solana listings on DexScreener, real data only */
+let WARD = [];
+async function loadWard(force){
+  const list = $('#wardList');
+  if(!WARD.length) list.innerHTML = '<p class="msg busy">Reading the ward</p>';
+  const ttl = force ? 0 : 60000;
+  try{
+    const prof = await getJSON('https://api.dexscreener.com/token-profiles/latest/v1', { what: 'DexScreener', ttl });
+    const ids = [...new Set((Array.isArray(prof) ? prof : []).filter(p => p && p.chainId === 'solana' && C.isCA(p.tokenAddress)).map(p => p.tokenAddress))].slice(0, 12);
+    if(!ids.length) throw new Error('DexScreener listed no Solana coins just now.');
+    const pairs = await getJSON('https://api.dexscreener.com/tokens/v1/solana/' + ids.join(','), { what: 'DexScreener', ttl });
+    const best = new Map(), score = x => (x.liquidity?.usd || 0) + (x.volume?.h24 || 0);
+    (Array.isArray(pairs) ? pairs : []).forEach(p => {
+      const a = p?.baseToken?.address; if(!ids.includes(a)) return;
+      const cur = best.get(a); if(!cur || score(p) > score(cur)) best.set(a, p);
+    });
+    WARD = ids.filter(a => best.has(a)).map(a => {
+      const p = best.get(a), price = parseFloat(p.priceUsd), chg = p.priceChange?.h24;
+      const lt = C.lastTrade({ txns: p.txns }), hi = C.deriveHigh24({ price, chg24: chg });
+      const st = C.vitalStatus({ ageH: lt.ageH, price, high24: hi.value }, 'either', CFG).status;
+      return { ca: a, symbol: p.baseToken.symbol, name: p.baseToken.name, img: p.info?.imageUrl || '', price, chg, status: st };
+    });
+    renderWard(); renderTape();
+  }catch(err){
+    if(!WARD.length){ list.innerHTML = emptyBox('The ward didn’t load', err.message); $('#tape').hidden = true; }
+    else if(force) toast(err.message);
+  }
+}
+function renderWard(){
+  $('#wardList').innerHTML = WARD.length ? WARD.map((w, i) => {
+    const img = w.img && /^https:\/\//.test(w.img) ? `style="background-image:url('${esc(w.img)}')"` : '';
+    return `<button class="bed" data-read="${esc(w.ca)}" aria-label="Read vitals for ${esc(tick(w.symbol))}">
+      <span class="bed__top"><span class="bed__no">BED ${String(i + 1).padStart(2, '0')}</span><span class="stamp stamp--s stamp--${w.status}">${STAMP[w.status]}</span></span>
+      <span class="bed__id"><span class="coin__img" ${img}>${img ? '' : esc((w.symbol || '?')[0])}</span><span style="min-width:0"><span class="bed__name" style="display:block">${esc(tick(w.symbol))}</span><span class="bed__sub">${esc(fmtUsd(w.price))} · ${pctTxt(w.chg)} 24h</span></span></span>
+      ${ekgHtml(w.status, i + 1)}</button>`;
+  }).join('') : emptyBox('The ward is empty', 'DexScreener listed no Solana coins with a market just now.');
+  stagger([...$('#wardList').children]);
+  restart($('#wardList'), 'flip', 1600);
+}
+function renderTape(){
+  const tape = $('#tape');
+  if(!WARD.length){ tape.hidden = true; return; }
+  const item = (w, hide) => `<a class="tape__item" href="#/vitals?ca=${esc(w.ca)}"${hide ? ' tabindex="-1"' : ''}><b>${esc(tick(w.symbol))}</b><span class="tape__st tape__st--${w.status}">${STAMP[w.status].toUpperCase()}</span><span>${pctTxt(w.chg)}</span></a>`;
+  const run = hide => `<div style="display:flex"${hide ? ' aria-hidden="true"' : ''}><span class="tape__item">WARD REPORT · NEWEST SOLANA LISTINGS · READ LIVE · NOT ENDORSEMENTS</span>${WARD.map(w => item(w, hide)).join('')}</div>`;
+  $('#tapeTrack').innerHTML = run(false) + run(true);
+  $('#tapeTrack').style.setProperty('--dur', Math.max(45, WARD.length * 8) + 's');
+  tape.setAttribute('role', 'region');
+  tape.setAttribute('aria-label', 'Ward report: newest Solana listings on DexScreener, read live');
+  tape.hidden = false;
+}
+$('#wardBtn').addEventListener('click', () => loadWard(true));
+$('#wardList').addEventListener('click', e => {
+  const b = e.target.closest('[data-read]'); if(!b) return;
+  $('#caVit').value = b.dataset.read; readVitals(b.dataset.read); $('#page-vitals').scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+});
+function explain(s, lt){
+  const pct = s.drop !== null ? Math.round(s.drop*100) : null, h = Math.floor(s.ageH ?? 0);
+  if(s.status === 'dead') return s.by === 'silence'
+    ? `Quiet for ${h} hours. Under the ${H_SIL} hour rule this coin is dead.`
+    : `${pct}% under the 24h high. Under the ${P_DROP}% rule this coin is dead.`;
+  if(s.status === 'fading') return s.by === 'drop'
+    ? `${pct}% under the 24h high. The rule triggers at ${P_DROP}%.`
+    : `Quiet for ${h} hours. The rule triggers at ${H_SIL} hours.`;
+  return (s.ageH !== null && s.ageH < 1 && !lt.atLeast) ? 'Trades in the last hour. Nothing to settle.' : `Last trade: ${ageText(lt).toLowerCase()}. Nothing to settle.`;
+}
+let vitSeq = 0;
+async function readVitals(ca){
+  const m = $('#vMsg'); m.className = 'msg';
+  if(!C.isCA(ca)){ m.className = 'msg err'; m.textContent = 'That isn’t a valid Solana address.'; toast('Couldn’t read that coin. Check the address.'); return; }
+  const seq = ++vitSeq;
+  m.className = 'msg busy'; m.textContent = 'Reading market data'; $('#vitBtn').disabled = true;
+  try{
+    const t = await fetchToken(ca);
+    if(seq !== vitSeq) return;
+    if(!t.found){
+      m.className = 'msg err'; m.textContent = 'No live pair found for this coin on DexScreener.';
+      paintMonitor(null);
+      $('#vCard').innerHTML = `<div class="vcard__top"><div><div class="coin__role">Coin</div><div class="coin__name" style="margin-top:6px">${esc(short(ca))}</div></div></div><p class="vcard__why">No live pair found. HEIR can’t read vitals without a market.</p><p class="src">Source: DexScreener, read just now.</p>`;
+      return;
+    }
+    const candles = await fetchCandles(t.pair);
+    if(seq !== vitSeq) return;
+    const now = Date.now();
+    const day = candles ? candles.filter(c => c[0]*1000 >= now - 24*3600e3) : null;
+    const candleHigh = day && day.length ? Math.max(...day.map(c => +c[2])) : NaN;
+    const hi = C.deriveHigh24({ price: t.price, chg24: t.chg, candleHigh });
+    const lt = C.lastTrade({ candles, txns: t.txns, now });
+    const s = C.vitalStatus({ ageH: lt.ageH, price: t.price, high24: hi.value }, 'either', CFG);
+    const img = t.img && /^https:\/\//.test(t.img) ? `style="background-image:url('${esc(t.img)}')"` : '';
+    const srcLines = ['DexScreener, read just now'];
+    srcLines.push(hi.source === 'candles' ? '24h high from GeckoTerminal hourly candles' : hi.source === 'h24change' ? '24h high derived from the 24h price change (a lower bound, no candles available)' : '24h high unavailable');
+    srcLines.push(lt.source === 'candles' ? 'Last trade from GeckoTerminal hourly candles (to the hour)' : 'Last trade estimated from DexScreener trade counts');
+    $('#vCard').innerHTML = `<div class="vcard__top">
+        <div class="coin__top" style="margin:0;min-width:0"><div class="coin__img" ${img}>${img ? '' : esc((t.symbol || '?')[0])}</div>
+        <div style="min-width:0"><div class="coin__name">${esc(t.name)}</div><div class="coin__tick">${esc(tick(t.symbol))} · ${esc(short(ca))}</div></div></div>
+        <span class="stamp stamp--${s.status}" role="status">${STAMP[s.status]}</span></div>
+      <p class="vcard__why">${esc(explain(s, lt))}</p>
+      <div class="kvs"><div class="kv"><span>Last trade</span><b>${esc(ageText(lt))}</b></div>
+      <div class="kv"><span>24h high</span><b>${hi.value ? fmtUsd(hi.value) : '—'}</b></div>
+      <div class="kv"><span>Price vs 24h high</span><b>${s.drop !== null ? (s.drop < .0005 ? 'At the high' : '−' + (s.drop*100).toFixed(1) + '%') : '—'} · now ${fmtUsd(t.price)}</b></div>
+      <div class="kv"><span>24h volume</span><b>${fmtUsd(t.vol)}</b></div>
+      <div class="kv"><span>Liquidity</span><b>${fmtUsd(t.liq)}</b></div>
+      <div class="kv"><span>Source</span><b>DexScreener, read just now</b></div></div>
+      <p class="src">${srcLines.slice(1).map(esc).join('<br>')}. Rule checked: ${esc(C.ruleLabel('either', CFG).toLowerCase())}.</p>`;
+    paintMonitor({ t, s, lt, hi });
+    stagger($$('#vCard .vcard__why, #vCard .kv, #vCard .src'));
+    $('#vCard').classList.toggle('is-dead', s.status === 'dead');
+    restart($('#vCard'), 'fresh', 1600);
+    if(!reduced) setTimeout(() => s.status === 'dead' ? Sound.thud() : Sound.blip(s.status === 'alive' ? 660 : 420), 450);
+    m.className = 'msg ok'; m.textContent = '';
+  }catch(err){
+    if(seq !== vitSeq) return;
+    m.className = 'msg err'; m.textContent = err.message; toast('Couldn’t read that coin. Check the address.');
+  }finally{ if(seq === vitSeq) $('#vitBtn').disabled = false; }
+}
+$('#vitForm').addEventListener('submit', e => { e.preventDefault(); readVitals($('#caVit').value.trim()); });
+function onVitalsRoute(){
+  const ca = hashQuery().get('ca');
+  if(ca && C.isCA(ca) && $('#caVit').value.trim() !== ca){ $('#caVit').value = ca; readVitals(ca); }
+  renderRegistry();
+}
+$('#regList').addEventListener('click', e => {
+  const b = e.target.closest('[data-read]'); if(!b) return;
+  $('#caVit').value = b.dataset.read; readVitals(b.dataset.read); $('#page-vitals').scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+});
+
+/* ================= ESTATE LOG (static estates.json) ================= */
+let LOG = { state: 'loading', estates: [], error: '' };
+let tab = 'settled';
+async function loadLog(){
+  try{
+    const j = await getJSON(CFG.LOG_URL || './estates.json', { what: 'The estate log', ttl: 60000 });
+    const p = C.parseEstateLog(j);
+    LOG = p.ok ? { state: 'ok', estates: p.estates, dropped: p.dropped } : { state: 'error', estates: [], error: p.error };
+  }catch(e){ LOG = { state: 'error', estates: [], error: e.message }; }
+  const settledN = LOG.estates.filter(e => e.status === 'settled').length;
+  countUp($('#cnt'), settledN);
+  if(settledN) setTimeout(() => restart($('#cnt'), 'bump', 600), 950);
+  renderEstate(); renderRegistry(); if(document.body.dataset.route === 'p') renderOne();
+}
+const emptyBox = (t, b) => `<div class="empty"><b>${esc(t)}</b>${esc(b)}</div>`;
+const EMPTY = {
+  settled: ['Nothing settled yet', 'When the first coin dies, its estate will be listed here.'],
+  open: ['No open estates', 'Coins with a will on file and still alive appear here.'],
+  voided: ['Nothing voided', 'A will is voided if the heir fails the floor at the moment of death.']
+};
+const solscan = e => e.tx ? `https://solscan.io/tx/${e.tx}` : `https://solscan.io/token/${e.coin.ca}`;
+function rowHtml(e, i){
+  const date = e.diedAt ? fmtDate(e.diedAt) : e.status === 'open' ? 'On file' : '—';
+  return `<a class="lrow" href="#/p/${encodeURIComponent(e.id)}"><span class="lrow__n">${String(i + 1).padStart(2, '0')}</span><span class="lrow__t">${esc(sym(e.coin))} → ${e.heir ? esc(sym(e.heir)) : 'burned'}</span><span>${esc(date)}</span><span>${e.holders != null ? fmtNum(e.holders) : '—'}</span><span>${e.solPassed != null ? fmtNum(e.solPassed) : '—'}</span></a>`;
+}
+const blankRows = n => Array.from({ length: n }, () => '<div class="lrow" aria-hidden="true"></div>').join('');
+const noteRow = (t, b) => `<div class="lrow lrow--note"><b>${esc(t)}</b>${esc(b)}</div>`;
+function entryHtml(e, full){
+  const when = e.status === 'settled' ? (e.diedAt ? `Died ${fmtDate(e.diedAt)}` : 'Died') : e.status === 'voided' ? (e.diedAt ? `Voided ${fmtDate(e.diedAt)}` : 'Voided') : 'Will on file';
+  const parts = [when];
+  if(e.holders != null) parts.push(`${fmtNum(e.holders)} holders`);
+  if(e.solPassed != null) parts.push(`${fmtNum(e.solPassed)} SOL passed on`);
+  return `<article class="entry card${full ? ' estate1' : ''}">
+    <div class="entry__t">${esc(sym(e.coin))} <span>→</span> ${e.heir ? esc(sym(e.heir)) : 'burned'}</div>
+    ${parts.map(p => `<div class="entry__m">${esc(p)}</div>`).join('')}
+    ${full ? `<div class="entry__m" style="margin-top:8px">Coin <code>${esc(e.coin.ca)}</code></div>${e.heir ? `<div class="entry__m">Heir <code>${esc(e.heir.ca)}</code></div>` : ''}${e.rule ? `<div class="entry__m">Rule ${esc(e.rule)}</div>` : ''}${e.fingerprint ? `<div class="entry__m">Will fingerprint ${esc(e.fingerprint.slice(0, 12))}</div>` : ''}` : ''}
+    <div class="entry__f"><a class="btn btn--s" href="${solscan(e)}" target="_blank" rel="noopener">Solscan</a>${full ? `<a class="btn btn--s" href="#/vitals?ca=${esc(e.coin.ca)}">Read vitals</a>` : `<a class="btn btn--s" href="#/p/${encodeURIComponent(e.id)}">Open</a>`}</div>
+  </article>`;
+}
+function renderEstate(){
+  const L = LOG.estates, settled = L.filter(e => e.status === 'settled');
+  const sol = settled.reduce((s, e) => s + (e.solPassed || 0), 0);
+  $('#stats').innerHTML = `<div class="seal-stat" style="--i:0"><b>0</b><span>Wills on file</span></div><div class="seal-stat" style="--i:1"><b>0</b><span>Estates settled</span></div><div class="seal-stat" style="--i:2"><b>0</b><span>SOL passed on</span></div>`;
+  const sb = $$('#stats b');
+  countUp(sb[0], L.length); countUp(sb[1], settled.length); countUp(sb[2], sol, n => n >= 1 ? fmtNum(n) : n ? n.toFixed(2) : 0);
+  $$('#tabs .tab').forEach(t => { const a = t.dataset.t === tab; t.setAttribute('aria-selected', a); t.tabIndex = a ? 0 : -1; });
+  if(LOG.state === 'loading'){ $('#entries').innerHTML = noteRow('Opening the log…', 'Reading estates.json.') + blankRows(7); return; }
+  if(LOG.state === 'error'){ $('#entries').innerHTML = noteRow('The estate log didn’t load', LOG.error) + blankRows(7); return; }
+  const rows = L.filter(e => e.status === tab);
+  $('#entries').innerHTML = rows.length ? rows.map(rowHtml).join('') + blankRows(Math.max(0, 8 - rows.length)) : noteRow(...EMPTY[tab]) + blankRows(7);
+  stagger([...$('#entries').children]);
+  placeTabInk();
+}
+$('#tabs').addEventListener('click', e => { const b = e.target.closest('.tab'); if(!b || b.dataset.t === tab) return; tab = b.dataset.t; renderEstate(); restart($('#entries'), 'flip', 1200); Sound.blip(500); });
+$('#tabs').addEventListener('keydown', e => {
+  if(!['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+  const ts = $$('#tabs .tab'), i = ts.findIndex(t => t.dataset.t === tab);
+  const n = ts[(i + (e.key === 'ArrowRight' ? 1 : ts.length - 1)) % ts.length];
+  tab = n.dataset.t; renderEstate(); restart($('#entries'), 'flip', 1200); n.focus();
+});
+function renderOne(){
+  const id = decodeURIComponent(location.hash.split('/')[2] || '').split('?')[0];
+  if(LOG.state === 'loading'){ $('#oneBody').innerHTML = '<div class="empty"><b>Opening the log…</b>Reading estates.json.</div>'; return; }
+  const e = LOG.estates.find(x => x.id === id);
+  $('#oneBody').innerHTML = e ? `<span class="label">Estate</span>${entryHtml(e, true)}` : emptyBox('We can’t find that estate', 'It isn’t in the public log. Check the link.');
+}
+function renderRegistry(){
+  const L = LOG.estates;
+  if(LOG.state === 'loading'){ $('#regList').innerHTML = ''; return; }
+  $('#regList').innerHTML = L.length ? L.map(e => `<div class="reg__i card"><div><div class="wl__t">${esc(sym(e.coin))} → ${e.heir ? esc(sym(e.heir)) : 'no heir'}</div><div class="wl__m">${esc(e.status === 'open' ? 'Will on file' : e.status === 'settled' ? 'Settled' : 'Voided')} · ${esc(short(e.coin.ca))}</div></div><button class="btn btn--s" data-read="${esc(e.coin.ca)}">Read vitals</button></div>`).join('')
+    : emptyBox('No wills on file yet', 'The first coin launched on HEIR will appear here with its heir.');
+}
+
+/* ================= FOOTER + STATUS LINE ================= */
+const footLinks = [['#/will', 'Will'], ['#/vitals', 'Vitals'], ['#/how', 'How it works'], ['#/estate', 'Estate'], [CFG.X_URL, 'X', 1], [CFG.TELEGRAM_URL, 'Telegram', 1], [CFG.REPO_URL, 'Source', 1]]
+  .filter(l => l[0]).map(l => `<a href="${esc(l[0])}"${l[2] ? ' target="_blank" rel="noopener"' : ''}>${l[1]}</a>`).join('');
+const footHtml = `<footer class="foot"><nav aria-label="Footer">${footLinks}</nav>
+  ${CFG.HEIR_CA ? `<p class="ca">${esc(CFG.TICKER || '$HEIR')} · ${esc(CFG.HEIR_CA)}</p>` : ''}
+  ${PAYOUTS ? '' : '<p class="status-line" data-status>Wills are filed and verifiable. Payouts start when the payout wallet is live.</p>'}
+  <p class="risk-line">Not financial advice. Meme coins can lose all their value. Verify the contract address on the official X before you trade.</p></footer>`;
+$$('.page .main').forEach(m => m.insertAdjacentHTML('beforeend', footHtml));
+if(PAYOUTS) $$('[data-status]').forEach(el => el.remove());
+
+renderWills();
+renderEstate();
+renderRegistry();
+paintMonitor(null);
+loadWard();
+setInterval(() => { if(!document.hidden) loadWard(); }, 90000);
+loadLog();
+route();
+</script>
+</body>
+</html>
